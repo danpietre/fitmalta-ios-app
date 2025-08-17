@@ -1,0 +1,23 @@
+<ion-content>
+  <div id="login-screen">
+    <div class="logo-container animated fadeIn">
+      <img id="logo" src="assets/logos/FitMalta-Logo-Lite.png" height="39">
+    </div>
+    <div class="login-form-container animated">
+      <input type="text" [(ngModel)]="registerName" name='registerName' placeholder="Name & Surname" />
+      <input type="text" [(ngModel)]="registerEmail" name='registerEmail' placeholder="Email" />
+      <input type="password" [(ngModel)]="registerPassword" name='registerPassword' placeholder="Password" />
+    </div>
+    <div class="login-buttons-container">
+      <div>
+        <button class="login" (click)="register()" style="color: #1C3757;">
+          Register
+          <div class="icon">
+            <i class="fal fa-chevron-right"></i>
+          </div>
+        </button>
+      </div>
+      <button routerLink="/login" class="register">Login</button>
+    </div>
+  </div>
+</ion-content>

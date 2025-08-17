@@ -1,0 +1,102 @@
+<ion-content *ngIf="!!recipe">
+  <app-page-header title="" [backgroundImage]="recipe.photo_url"></app-page-header>
+  <ion-grid class="recipe-details">
+    <ion-row>
+      <ion-col class="recipe-header">
+        <div class="calories">
+          {{ totalCalories }} Kcal
+        </div>
+        <div>
+          <button class="favourite" [ngClass]="{ selected: recipeIsFavourite }" (click)="addToFavourites()">
+            <fa-icon [icon]="faHeart"></fa-icon>
+          </button>
+        </div>
+        <div class="servings">
+          <ion-select placeholder="Serving" interface="action-sheet" [(ngModel)]="numberOfServings">
+            <ion-select-option *ngFor="let n of [1,2,3,4,5]" [value]="n">{{ n }} serving{{ n === 1 ? "" : "s"}}</ion-select-option>
+          </ion-select>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <h4 class="title">{{ recipe.name }}</h4>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="prep">
+        <p *ngIf="recipe.preparation_time">Prep Time: {{recipe.preparation_time}} mins</p>
+        <p *ngIf="recipe.cooking_time">Cooking Time: {{recipe.cooking_time}} mins</p>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="6" class="button-container">
+        <button *ngIf="meal.id > 0" class="btn btn--mint" (click)="trackRecipe()">
+          Add to {{ meal.name }}
+        </button>
+        <button *ngIf="!meal.id" class="btn btn--mint" (click)="mealChoiceIsOpen = true">
+          Add to Diary
+        </button>
+      </ion-col>
+      <ion-col style="text-align: right;">
+        <button class="btn-shopping-cart" (click)="addRecipeToCart()">
+          <fa-icon [icon]="faShoppingCart"></fa-icon>
+        </button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <div class="border"></div>
+  <ion-grid class="recipe-ingredients">
+    <ion-row>
+      <ion-col>
+        <h4>Ingredients</h4>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <div class="ingredient" *ngFor="let ingredient of recipe.ingredients">
+          {{ (ingredient.specified_qty / recipe.servings * numberOfServings).toFixed(2) }}
+          {{ ingredient.specified_measurement_object.measurement_name }}
+          {{ ingredient.html_name }}
+          {{ ingredient.instruction }}
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <div class="border"></div>
+  <ion-grid class="recipe-ingredients">
+    <ion-row>
+      <ion-col>
+        <h4>Instructions</h4>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <div class="instructions" [innerHTML]="recipe.instruction_steps"></div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+
+<ion-modal class="simple-select-v2" [isOpen]="mealChoiceIsOpen">
+  <ng-template>
+    <div class="container">
+      <button class="btn--close-modal" (click)="mealChoiceIsOpen = false;">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+
+      <ion-grid class="options">
+        <ion-row *ngFor="let option of mealOptions; let i = index">
+          <ion-col>
+            <button class="option" (click)="setSelection(option)">
+              <span>
+                Add to {{ option.name }}
+              </span>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ng-template>
+</ion-modal>

@@ -1,0 +1,160 @@
+<ion-content *ngIf="!!ingredient">
+  <app-page-header [title]="meal.id > -1 ? 'Add Food Item' : ''" backgroundColor="#5FEBB6"></app-page-header>
+  <ion-grid class="ingredient-details">
+    <ion-picker trigger="open-picker-qty" [columns]="pickerColumns" [buttons]="pickerButtons"></ion-picker>
+    <ion-picker trigger="open-picker-unit" [columns]="pickerColumns" [buttons]="pickerButtons"></ion-picker>
+    <ion-row>
+      <ion-col class="quantity-field" size="7">
+        <input type="number" readonly="true" [(ngModel)]="foodTrackingQuantityInput" placeholder="0" id="open-picker-qty" />
+      </ion-col>
+      <ion-col class="unit" size="5" >
+        <button class="simple-select" id="open-picker-unit">
+          <div class="text">
+            {{ selectedUnit.text }}
+          </div>
+          <span class="icon">
+            <fa-icon [icon]="faChevronDown" style="color: #fff;"></fa-icon>
+          </span>
+        </button>
+        <div class="manufacturer">{{ ingredient.manufacturer }}</div>
+        <div class="allergens" *ngIf="ingredient.allergens">Allergens: {{ allergens }}</div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <h4 [innerHTML]="ingredient.html_name"></h4>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="6" class="button-container">
+        <button [disabled]="!foodTrackingQuantity" *ngIf="meal.id > 0" class="btn btn--mint" (click)="trackFood()">
+          Add to {{ meal.name }}
+        </button>
+      </ion-col>
+      <ion-col style="text-align: right;">
+        <button class="btn-shopping-cart" (click)="addIngredientToCart()">
+          <fa-icon [icon]="faShoppingCart"></fa-icon>
+        </button>
+        <button class="favourite" [ngClass]="{ 'selected': ingredientIsFavourite }" (click)="addToFavourites()">
+          <fa-icon [icon]="faHeart"></fa-icon>
+        </button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <div class="border"></div>
+  <ion-grid class="nutrients">
+    <ion-row>
+      <ion-col>
+        <table>
+          <tr class="mint">
+            <td class="label">Total Fat</td>
+            <td class="value">{{ computedNutrients?.totalFat }}g</td>
+          </tr>
+          <tr class="light-grey">
+            <td class="label">Sat Fat</td>
+            <td class="value">{{ computedNutrients?.saturatedFat }}g</td>
+          </tr>
+          <tr>
+            <td colspan="2" class="divider-pre"></td>
+          </tr>
+          <tr>
+            <td colspan="2" class="divider"></td>
+          </tr>
+          <tr>
+            <td colspan="2" class="divider-post"></td>
+          </tr>
+          <tr class="mint">
+            <td class="label">Cholesterol</td>
+            <td class="value">{{ computedNutrients?.cholesterol }}g</td>
+          </tr>
+          <tr>
+            <td colspan="2" class="divider-pre"></td>
+          </tr>
+          <tr>
+            <td colspan="2" class="divider"></td>
+          </tr>
+          <tr>
+            <td colspan="2" class="divider-post"></td>
+          </tr>
+          <tr class="mint">
+            <td class="label">Total Carbs</td>
+            <td class="value">{{ computedNutrients?.totalCarbs }}g</td>
+          </tr>
+          <tr class="light-grey">
+            <td class="label">Fibre</td>
+            <td class="value">{{ computedNutrients?.fibre }}g</td>
+          </tr>
+          <tr class="light-grey">
+            <td class="label">Sugars</td>
+            <td class="value">{{ computedNutrients?.sugars }}g</td>
+          </tr>
+          <tr>
+            <td colspan="2" class="divider-pre"></td>
+          </tr>
+          <tr>
+            <td colspan="2" class="divider"></td>
+          </tr>
+          <tr>
+            <td colspan="2" class="divider-post"></td>
+          </tr>
+          <tr class="mint">
+            <td class="label">Protein</td>
+            <td class="value">{{ computedNutrients?.protein }}g</td>
+          </tr>
+        </table>
+      </ion-col>
+      <ion-col class="calories">
+        <ion-text><p class="value"><ion-text>{{ computedNutrients?.calories }}</ion-text></p></ion-text>
+        <p class="label">Calories</p>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-grid>
+    <ion-row>
+      <ion-col class="traffic-lights">
+        <div class="traffic-light" [ngClass]="trafficLights?.totalFatClass">
+          <div class="label">Fat</div>
+          <div class="value">{{ computedNutrients?.totalFat }}</div>
+          <div class="low-med-high">{{ trafficLights?.totalFatStatus }}</div>
+        </div>
+        <div class="traffic-light" [ngClass]="trafficLights?.saturatedFatClass">
+          <div class="label">Saturated</div>
+          <div class="value">{{ computedNutrients?.saturatedFat }}</div>
+          <div class="low-med-high">{{ trafficLights?.saturatedFatStatus }}</div>
+        </div>
+        <div class="traffic-light" [ngClass]="trafficLights?.sugarsClass">
+          <div class="label">Sugar</div>
+          <div class="value">{{ computedNutrients?.sugars }}</div>
+          <div class="low-med-high">{{ trafficLights?.sugarsStatus }}</div>
+        </div>
+        <div class="traffic-light" [ngClass]="trafficLights?.saltClass">
+          <div class="label">Salt</div>
+          <div class="value">{{ computedNutrients?.salt }}</div>
+          <div class="low-med-high">{{ trafficLights?.saltStatus }}</div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<ion-modal class="simple-select-v2"  [isOpen]="servingSelectionOpen">
+  <ng-template>
+    <div class="container" style="overflow-y: auto;">
+      <button class="btn--close-modal" (click)="servingSelectionOpen = false">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+
+      <ion-grid class="options">
+        <ion-row *ngFor="let option of measurementUnits; let i = index">
+          <ion-col>
+            <button class="option" (click)="setMeasurementUnit(option);">
+              <span>
+                {{ option.text }}
+              </span>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ng-template>
+</ion-modal>

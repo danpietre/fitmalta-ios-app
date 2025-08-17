@@ -1,0 +1,101 @@
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>NutriScore</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" [fullscreen]="true" *ngIf="!nutriResult">
+  <!-- Instructions -->
+  <ion-card>
+    <ion-card-content>
+      <div style="margin-top: 8px;">
+        🛒 <strong>How to use the NutriScore scanner:</strong>
+        <ul style="padding-left: 20px; margin-top: 8px;">
+          <li>Take a clear photo of the nutritional information of the product.</li>
+          <li>Submit to view the NutriScore and nutrition analysis.</li>
+        </ul>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Scanner UI -->
+  <div *ngIf="!photo && !loading && !nutriResult">
+    <ion-col>
+      <div class="barcode-btn-container">
+        <div style="text-align:center">
+          <div class="barcode-btn" (click)="takePhoto()">
+            <fa-icon [icon]="faCamera"></fa-icon>
+          </div>
+          <br />
+          Take a Photo
+        </div>
+      </div>
+    </ion-col>
+  </div>
+
+  <!-- Preview -->
+  <div *ngIf="photo && !loading && !nutriResult">
+    <ion-card>
+      <img [src]="photo" alt="Product Preview" style="width: 100%; border-radius: 12px;" />
+    </ion-card>
+    <ion-button expand="block" color="primary" (click)="submitPhoto()">Submit to Scan</ion-button>
+    <ion-button expand="block" fill="outline" color="medium" (click)="reset()">Cancel</ion-button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="ion-text-center">
+    <ion-spinner name="dots"></ion-spinner>
+    <p>Analyzing photo... Please wait</p>
+  </div>
+
+  <!-- Result -->
+  <div *ngIf="nutriResult">
+    <ion-card class="ion-text-center">
+      <img src="/assets/nutriscore-{{ nutriResult.score | lowercase }}.png" alt="NutriScore" style="width: 60%; margin: auto;" />
+      <ion-card-header>
+        <ion-card-title style="font-size: 20px; margin-top: 10px;">Final NutriScore: {{ nutriResult.score }}</ion-card-title>
+      </ion-card-header>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle><ion-icon name="list-outline"></ion-icon> Explanation</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item *ngFor="let reason of nutriResult.reasons">
+            <ion-icon name="close-circle-outline" slot="start" color="danger"></ion-icon>
+            <ion-label>{{ reason }}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-button expand="block" fill="outline" color="dark" (click)="reset()">Scan Another Product</ion-button>
+  </div>
+</ion-content>
+
+<ion-content class="ion-padding" *ngIf="nutriResult">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Nutrition Analysis</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="nutriscore">
+        <div class="letter a" [ngClass]="{ active: nutriResult.score?.toLowerCase() === 'a' }">A</div>
+        <div class="letter b" [ngClass]="{ active: nutriResult.score?.toLowerCase() === 'b' }">B</div>
+        <div class="letter c" [ngClass]="{ active: nutriResult.score?.toLowerCase() === 'c' }">C</div>
+        <div class="letter d" [ngClass]="{ active: nutriResult.score?.toLowerCase() === 'd' }">D</div>
+        <div class="letter e" [ngClass]="{ active: nutriResult.score?.toLowerCase() === 'e' }">E</div>
+      </div>
+      <ul class="nutrition-grid">
+        <li class="nutrition-item" *ngFor="let item of nutriResult.reasons">
+          {{ item }}
+        </li>
+      </ul>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

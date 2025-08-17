@@ -1,0 +1,115 @@
+<ion-content padding="false">
+  <ion-grid class="container">
+    <ion-row class="header">
+      <ion-col>
+        <button (click)="toggleNavigation()" class="nav-icon">
+          <img src="assets/nav-icon.svg">
+        </button>
+      </ion-col>
+      <ion-col size="6" class="page-title">
+        My Pogress
+      </ion-col>
+      <ion-col class="flex-right">
+        <button class="close-modal" [routerLink]="['/dashboard']">
+          <fa-icon [icon]="faTimes"></fa-icon>
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row style="padding: 20px 30px;">
+      <ion-col>
+        <button class="simple-select transparent" (click)="isProgressTypeSelectionOpen = true">
+          <div class="text">
+            {{ selectedProgressType.text }}
+          </div>
+          <span class="icon">
+            <fa-icon [icon]="faChevronDown"></fa-icon>
+          </span>
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="ion-no-padding">
+        <div class="chart-container">
+          <div class="body-part-tabs" *ngIf="selectedProgressType.value !== 'weight'">
+            <button class="tab" (click)="setBodyPart(part)" [ngClass]="{ 'active': chosenBodyPart === part }" *ngFor="let part of bodyParts">{{ part }}</button>
+          </div>
+          <div class="timespan-selector" *ngIf="trackings && trackings.length > 0">
+            <button class="simple-select light-blue" (click)="isTimeSpanSelectionOpen = true">
+              <div class="text">
+                {{ selectedTimeSpan.text }}
+              </div>
+              <span class="icon">
+                <fa-icon [icon]="faChevronDown"></fa-icon>
+              </span>
+            </button>
+          </div>
+          <div class="chart-wrapper" *ngIf="trackings && trackings.length > 0">
+            <apx-chart id="chart" [series]="chartOptions.series" [chart]="chartOptions.chart" [xaxis]="chartOptions.xaxis" [yaxis]="chartOptions.xaxis" [dataLabels]="chartOptions.dataLabels" [fill]="chartOptions.fill" [grid]="chartOptions.grid" [theme]="chartOptions.theme" [stroke]="chartOptions.stroke"></apx-chart>
+          </div>
+          <div class="empty-state" *ngIf="!trackings || trackings.length === 0">
+            No Progress Tracked
+          </div>
+          <div class="tracker-container">
+            <button class="track-weight" (click)="openTracker()">
+              Track {{ selectedProgressType.value === 'weight' ? 'Weight' : 'Body Measurements' }}
+            </button>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="trackings && trackings.length > 0">
+      <ion-col class="data-container">
+        <div class="progress-record" *ngFor="let record of filteredTrackings">
+          <div [style]="{ 'background-image': record.photo ? 'url(' + record.photo + ')' : '' }" class="photo"></div>
+          <div class="date">{{ record.x }}</div>
+          <div class="value">{{ record.y }} {{ selectedProgressType.value === 'weight' ? 'kg' : 'cm' }}</div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="!trackings || trackings.length === 0">
+      <ion-col class="data-container">
+        <div class="progress-record" *ngFor="let record of filteredTrackings">
+          No Trackings
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<ion-modal class="simple-select-v2" [isOpen]="isProgressTypeSelectionOpen">
+  <ng-template>
+    <button class="btn--close-modal" (click)="isProgressTypeSelectionOpen = false">
+      <fa-icon [icon]="faTimes"></fa-icon>
+    </button>
+    <ion-grid class="options">
+      <ion-row *ngFor="let option of progressTypeOptions; let i = index">
+        <ion-col>
+          <button class="option" (click)="setMeasureTypeSelection(option)">
+            <span>
+              {{ option.text }}
+            </span>
+          </button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-template>
+</ion-modal>
+
+<ion-modal class="simple-select-v2" [isOpen]="isTimeSpanSelectionOpen">
+  <ng-template>
+    <button class="btn--close-modal" (click)="isTimeSpanSelectionOpen = false">
+      <fa-icon [icon]="faTimes"></fa-icon>
+    </button>
+    <ion-grid class="options">
+      <ion-row *ngFor="let option of timeSpanOptions; let i = index">
+        <ion-col>
+          <button class="option" (click)="setTimeSpanSelection(option)">
+            <span>
+              {{ option.text }}
+            </span>
+          </button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-template>
+</ion-modal>

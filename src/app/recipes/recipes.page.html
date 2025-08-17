@@ -1,0 +1,60 @@
+<ion-content>
+  <app-page-header title="Recipes" backgroundColor="#5FEBB6"></app-page-header>
+  <ion-row>
+    <ion-col style="margin: 30px 30px 0 30px;">
+      <button class="simple-select" (click)="openRecipesCategorySelection()">
+        <div class="text">
+          {{ selectedRecipeCategory.text }}
+        </div>
+        <span class="icon">
+          <fa-icon [icon]="faChevronDown"></fa-icon>
+        </span>
+      </button>
+    </ion-col>
+  </ion-row>
+  <ion-row>
+    <ion-col class="search-box" style="margin: 0 30px;">
+      <input type="search" placeholder="Search" (keyup)="searchRecipes()" [(ngModel)]="recipesSearchTerm" />
+      <div class="icon">
+        <fa-icon *ngIf="!recipesSearchTerm || recipesSearchTerm.length === 0" [icon]="faSearch"></fa-icon>
+        <fa-icon *ngIf="recipesSearchTerm && recipesSearchTerm.length > 0" [icon]="faTimes" (click)="clearSearch()"></fa-icon>
+      </div>
+    </ion-col>
+  </ion-row>
+  <ion-row *ngIf="recipesSearchResults.length > 0">
+    <ion-col class="recipes-container">
+      <div class="recipe" *ngFor="let recipe of recipesSearchResults" (click)="openRecipe(recipe.id)">
+        <div class="image" [style]="{ 'background-image': 'url(' + recipe.photo + ')'}">
+          <div class="calories">
+            {{ recipe.caloriesPerServing }} Kcal
+          </div>
+        </div>
+        <div class="name">
+          {{ recipe.name }}
+        </div>
+      </div>
+    </ion-col>
+  </ion-row>
+</ion-content>
+
+<ion-modal class="simple-select-v2" [isOpen]="showRecipesCategorySelection">
+  <ng-template>
+    <div class="container">
+      <button class="btn--close-modal" (click)="showRecipesCategorySelection = false;">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+
+      <ion-grid class="options">
+        <ion-row *ngFor="let option of recipeCategories; let i = index">
+          <ion-col>
+            <button class="option" (click)="clearSearch(); handleRecipeCategory(option); showRecipesCategorySelection = false;">
+              <span>
+                {{ option.text }}
+              </span>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ng-template>
+</ion-modal>

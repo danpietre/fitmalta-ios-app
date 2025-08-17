@@ -1,0 +1,9 @@
+{
+  "name": "fitmalta",
+  "integrations": {
+    "capacitor": {},
+    "cordova": {}
+  },
+  "type": "angular",
+  "id": "c495b8f1"
+}

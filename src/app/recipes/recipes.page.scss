@@ -1,0 +1,148 @@
+.food-search {
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    margin-top: -30px;
+    background-color: #fff;
+    padding: 30px 10px;
+
+    .ai-recognition {
+        font-size: 25px;
+        margin-right: 20px;
+        color: rgba($color: #000000, $alpha: 0.6);
+    }
+
+    .tabs {
+        display: flex;
+        overflow: auto;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            font-size: 12px;
+            padding: 10px 8px;
+            color: #BFBFBF;
+            border-radius: 30px;
+            transition: .3s;
+            text-align: center;
+            justify-content: center;
+            justify-items: center;
+
+            &.selected {
+                color: #fff;
+                background-color: #60EBB5;
+            }
+        }
+    }
+}
+
+.ingredients-tab {
+    .simple-select {
+        opacity: .6;
+    }
+}
+
+.ingredient {
+    background-color: #cff9e0;
+    color: var(--black);
+    padding: 15px;
+    text-align: center;
+    margin: 10px 30px;
+    border-radius: 30px;
+}
+
+.load-more {
+    background-color: var(--light-mint);
+    color: var(--black);
+    padding: 15px;
+    text-align: center;
+    margin: 10px 30px;
+    border-radius: 30px;
+}
+
+.search-box {
+    position: relative;
+
+    input {
+        border: 2px solid var(--light-grey);
+        text-align: center;
+        border-radius: 50px;
+        padding: 14px 20px;
+        line-height: 24px;
+        background-color: #ffffff;
+        width: 100%;
+        font-size: 16px;
+        font-weight: 500;
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    .icon {
+        position: absolute;
+        top: 24px;
+        font-size: 18px;
+        right: 30px;
+        opacity: .5;;
+    }
+}
+
+.barcode-btn-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    font-size: 14px;
+    
+    .barcode-btn {
+        display: flex;
+        font-size: 50px;
+        background: var(--dark-mint);
+        color: #fff;
+        padding: 30px;
+        text-align: center;
+        border-radius: 100px;
+        width: 100px;
+        height: 100px;
+        align-items: center;
+        justify-content:center;
+    }
+}
+
+.recipes-container {
+    margin: 0 30px;
+}
+
+.recipe {
+    border-radius: 30px;
+    background-color: #F8F8F8;
+    margin: 20px 0;
+    box-shadow: var(--card-shadow);
+    
+    .image {
+        background-size: cover;
+        height: 150px;
+        border-radius: 30px;
+        background-position: center;
+        position: relative;
+
+        .calories {
+            position: absolute;
+            top: 30px;
+            left: 20px;
+            background: var(--black);
+            color: #fff;
+            border-radius: 30px;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+    }
+
+    .name {
+        padding: 30px 20px;
+        font-weight: 500;
+        font-size: 16px;
+    }
+}

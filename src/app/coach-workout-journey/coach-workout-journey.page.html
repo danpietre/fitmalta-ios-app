@@ -1,0 +1,70 @@
+<ion-content class="ion-padding">
+  <div class="coach-home">
+    <!-- Coach Intro -->
+    <div class="coach-header">
+      <img [src]="coach?.avatar" class="coach-avatar" alt="Coach avatar" />
+      <h2>Welcome back, {{userName}}!</h2>
+      <p class="coach-tagline">I’m {{ coach?.name }} — {{ coach?.tagline }}</p>
+    </div>
+
+    <!-- Workout Setup Section -->
+    <ion-card class="quick-action-card" *ngIf="!workoutPlan">
+      <ion-card-header>
+        <ion-card-title>🏋️ Plan Your Workout</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item lines="full">
+          <ion-label position="stacked">⏱ Workout Duration</ion-label>
+          <ion-input type="number" [(ngModel)]="workout.duration" placeholder="e.g. 30"></ion-input>
+        </ion-item>
+
+        <ion-item lines="full">
+          <ion-label position="stacked">💪 Workout Type</ion-label>
+          <ion-select [(ngModel)]="workout.type" placeholder="Select">
+            <ion-select-option value="strength">Strength</ion-select-option>
+            <ion-select-option value="cardio">Cardio</ion-select-option>
+            <ion-select-option value="hiit">HIIT</ion-select-option>
+            <ion-select-option value="stretch">Stretching</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="full">
+          <ion-label position="stacked">🏠 Equipment</ion-label>
+          <ion-segment [(ngModel)]="workout.equipment">
+            <ion-segment-button value="gym">
+              <ion-label>Gym</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="bodyweight">
+              <ion-label>Bodyweight</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+        </ion-item>
+
+        <ion-button expand="block" color="primary" (click)="startWorkout()">🚀 Start Workout</ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Workout Plan Preview -->
+    <ion-card *ngIf="workoutPlan">
+      <ion-card-header>
+        <ion-card-title>🔥 Your {{ workout.type | titlecase }} Workout</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Duration:</strong> {{ workout.duration }} minutes</p>
+        <p><strong>Equipment:</strong> {{ workout.equipment }}</p>
+        <p><strong>Estimated Calories Burned:</strong> {{ caloriesBurned }} kcal</p>
+        <ion-list>
+          <ion-item *ngFor="let exercise of workoutPlan">
+            <ion-label>
+              <h3>{{ exercise.name }}</h3>
+              <p>{{ exercise.reps }} reps × {{ exercise.sets }} sets</p>
+              <p *ngIf="exercise.note">{{ exercise.note }}</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+        <ion-button expand="block" color="success" (click)="logWorkout()">📓 Log Workout</ion-button>
+        <ion-button expand="block" color="medium" fill="outline" (click)="resetWorkout()">🔁 Plan Another</ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

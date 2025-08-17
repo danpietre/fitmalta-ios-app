@@ -1,0 +1,27 @@
+<app-page-header title="Choose your Coach" backgroundColor="#5FEBB6"></app-page-header>
+
+<ion-content class="ion-padding choose-coach-content">
+  <div class="intro">
+    <h2>Pick Your FitMalta AI Coach</h2>
+    <p>Each coach offers a unique training style. Choose the one that fits your vibe.</p>
+  </div>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="4" *ngFor="let coach of coaches">
+        <ion-card class="coach-card">
+          <img [src]="coach.image" alt="{{ coach.name }}" class="coach-img" />
+
+          <ion-card-header>
+            <ion-card-title>{{ coach.emoji }} {{ coach.name }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <p *ngFor="let line of coach.description">{{ line }}</p>
+            <ion-button expand="block" color="primary" (click)="selectCoach(coach)">Choose Me</ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

@@ -1,0 +1,84 @@
+<ion-content *ngIf="!!exercise">
+  <app-page-header title="Track Exercise" backgroundColor="#7CE0DD"></app-page-header>
+  <ion-grid class="content">
+    <ion-row>
+      <ion-col class="flex-right">
+        <button class="close-modal" (click)="goBack()">
+          <fa-icon [icon]="faTimes"></fa-icon>
+        </button>
+      </ion-col>  
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <div class="name">
+          {{ exercise.name }}
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <div class="tabs">
+          <div class="tab" *ngFor="let tab of ['track', 'history', 'details']" [ngClass]="{ 'active': selectedTab === tab }" (click)="selectedTab = tab">{{ tab }}</div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col *ngIf="selectedTab ==='track'">
+        <div style="text-align: center;">
+          <img [src]="exercise.gif_image_url" alt="" style="height:200px;" />
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Set</th>
+              <th class="input-col">Reps</th>
+              <th class="input-col">Weight</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let set of sets; let i = index">
+              <td style="font-weight: 600;">
+                {{ i + 1 }}
+              </td>
+              <td>
+                <input type="number" [(ngModel)]="set.duration_value" />
+              </td>
+              <td>
+                <input type="number" [(ngModel)]="set.intensity_value" />
+              </td>
+              <td>
+                <div class="remove" *ngIf="i > 0" (click)="removeSet(i)">
+                  <fa-icon [icon]="faTimes"></fa-icon>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <button class="btn--transparent-light-blue" (click)="addSet()">Add Set</button>
+        <button class="btn--light-blue" (click)="saveExercise()">Save Exercise</button>
+      </ion-col>
+
+      <ion-col *ngIf="selectedTab ==='history'">
+        <div class="history" *ngIf="history.length > 0">
+          <div class="record" *ngFor="let record of history">
+            <div class="set" *ngFor="let set of record.sets">{{ set }}</div>
+            <div class="timestamp">{{ record.date }}</div>
+          </div>
+        </div>
+
+        <div class="empty-state" *ngIf="history.length === 0">
+          No Previous Records for this exercise
+        </div>
+      </ion-col>
+
+      <ion-col *ngIf="selectedTab ==='details'">
+        <div class="info">
+          <div [innerHTML]="exercise.description"></div>
+          <img [src]="exercise.image_url" alt="">
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

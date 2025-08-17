@@ -1,0 +1,158 @@
+<ion-content *ngIf="!loading" id="foodDiary" [ngClass]="[userDietName, widthClass]">
+  <ion-grid class="content ion-no-padding">
+    <ion-row style="padding: 34px; padding-top: 60px;">
+      <ion-col class="food">
+        <button (click)="toggleNavigation()" class="nav-icon">
+          <img src="assets/nav-icon.svg">
+        </button>
+      </ion-col>
+      <ion-col size="6" style="text-align: center; display: flex; align-items: center; justify-items: center;">
+        <div class="input date" style="width: 100%; text-align: center;">
+          <ion-input style="text-align: center; font-weight: 500; background-color: transparent; border: none;" [value]="chosenDate" [(ngModel)]="chosenDate" type="date" (change)="dateChanged()"/>
+        </div>
+      </ion-col>
+      <ion-col class="flex-right">
+        <button class="close-modal" [routerLink]="['/dashboard']">
+          <fa-icon [icon]="faTimes"></fa-icon>
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="diet-name" *ngIf="!!userDietName && userDietName !== 'standard'">
+        {{ userDietName }}
+      </ion-col>
+    </ion-row>
+    <ion-row style="padding: 0 34px;">
+      <ion-col *ngIf="!!userDietName && userDietName !== 'standard'">
+        <button class="btn--dark-blue" style="font-size: 14px" (click)="switchToStandard()">Switch to Basic</button>
+      </ion-col>
+      <ion-col *ngIf="!userDietName || userDietName === 'standard'">
+        <button class="btn--dark-blue" style="font-size: 14px" [routerLink]="['/start-mealplan']">Start a Meal Plan</button>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="!userDietName || userDietName === 'standard'">
+      <ion-col class="calories-counter">
+        <div class="title">
+          Calories
+        </div>
+        <div class="counters">
+          <div>
+            {{ caloriesGoal }}
+            <span>Goal <fa-icon [icon]="faFlag"></fa-icon></span>
+          </div>
+          <div>
+            <circle-progress
+              [percent]="(consumedCalories / caloriesGoal) * 100"
+              [radius]="currentWeightRadius" [space]="-4" [outerStrokeWidth]="4" [innerStrokeWidth]="4" [outerStrokeColor]="'#5FEBB6'"
+              [innerStrokeColor]="'#718296'" [animation]="true" [animationDuration]="300" [titleColor]="'#ffffff'"
+              [subtitleColor]="'#ffffff'" [titleFontSize]="widthClass === 'large' || widthClass === 'larger' ? '30' : '24'"
+              [title]="consumedCalories.toString()" [showTitle]="true"
+              [subtitleFontSize]="'12'" [showSubtitle]="true"
+              subtitle="Consumed" [titleFontWeight]="'500'"
+              [backgroundPadding]="10">
+            </circle-progress>
+          </div>
+          <div>
+            {{ remainingCalories }}
+            <span>Remaining</span>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="netCarbsMode">
+      <ion-col>
+        <div [ngClass]="{'netcarbs-widget': netCarbsMode}" [routerLink]="['/food-diary']">
+          <div class="header">
+            <span class="title">{{ nutritionTitle }}</span>
+            <span class="units" [style]="{ color: '#' + nutritionColor }">g</span>
+          </div>
+          <div class="body">
+            <div>
+              <circle-progress
+                [percent]="(dashboardData.nutrient_totals?.proteins / dashboardData.user?.recommended_intake.protein) * 100"
+                [radius]="36" [space]="-4" [outerStrokeWidth]="4" [innerStrokeWidth]="4" [outerStrokeColor]="'#ffffff'"
+                [innerStrokeColor]="'#718296'" [animation]="true" [animationDuration]="300" [titleColor]="'#ffffff'"
+                [subtitleColor]="'#ffffff'" [titleFontSize]="'32'"
+                [title]="dashboardData.nutrient_totals?.proteins || 0" [showTitle]="true" [subtitleFontSize]="'16'"
+                [showSubtitle]="false" [subtitle]="dashboardData.user?.recommended_intake.protein"
+                [titleFontWeight]="'500'" [backgroundPadding]="50">
+              </circle-progress>
+              Protein
+              <div class="daily">
+                Daily {{ dashboardData.user?.recommended_intake.protein || 0 }}g
+              </div>
+            </div>
+            <div>
+              <circle-progress
+                [percent]="(dashboardData.nutrient_totals.total_fat / dashboardData.user.recommended_intake.total_fat) * 100"
+                [radius]="36" [space]="-4" [outerStrokeWidth]="4" [innerStrokeWidth]="4" [outerStrokeColor]="'#ffffff'"
+                [innerStrokeColor]="'#718296'" [animation]="true" [animationDuration]="300" [titleColor]="'#ffffff'"
+                [subtitleColor]="'#ffffff'" [titleFontSize]="'32'"
+                [title]="dashboardData.nutrient_totals.total_fat || 0" [showTitle]="true" [subtitleFontSize]="'16'"
+                [showSubtitle]="false" [subtitle]="dashboardData.user.recommended_intake.total_fat"
+                [titleFontWeight]="'500'" [backgroundPadding]="50">
+              </circle-progress>
+              Fat
+              <div class="daily">
+                Daily {{ dashboardData.user.recommended_intake.total_fat || 0 }}g
+              </div>
+            </div>
+            <div>
+              <circle-progress
+                [percent]="(dashboardData.nutrient_totals.net_carbs / dashboardData.user.recommended_intake.net_carbs) * 100"
+                [radius]="36" [space]="-4" [outerStrokeWidth]="4" [innerStrokeWidth]="4" [outerStrokeColor]="'#ffffff'"
+                [innerStrokeColor]="'#718296'" [animation]="true" [animationDuration]="300" [titleColor]="'#ffffff'"
+                [subtitleColor]="'#ffffff'" [titleFontSize]="'32'"
+                [title]="dashboardData['nutrient_totals']['net_carbs'] || 0 " [showTitle]="true"
+                [subtitleFontSize]="'16'" [showSubtitle]="false"
+                [subtitle]="dashboardData.user.recommended_intake.net_carbs || 0" [titleFontWeight]="'500'"
+                [backgroundPadding]="50">
+              </circle-progress>
+              Carbs
+              <div class="daily">
+                Daily {{ dashboardData.user.recommended_intake.net_carbs || 0 }}g
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="diary" [ngClass]="['standard', 'keto', 'metabolic'].includes(userDietName) ? 'push-up' : 'push-down'">
+        <div class="meal" [ngClass]="{ 'has-food': meal.foods.length > 0 }" *ngFor="let meal of meals">
+          <div class="title" [ngClass]="{ 'has-food': meal.foods.length > 0 }">
+            {{ meal.name }}
+            <button [routerLink]="['/search-foods', meal.id]">Add Item</button>
+          </div>
+
+          <div class="food" *ngFor="let food of meal.foods">
+            <div class="food-details" [routerLink]="food.isRecipe ? ['/recipe-details', food.id] : ['/edit-food-tracking', food.trackingId]">
+              <span class="name" [outerHTML]="food.name"></span>
+              <span class="calories-per-serving">{{ food.servingSize }} {{ food.servingDescription }} ({{ food.caloriesPerServing }}Kcal)</span>
+            </div>
+            <div class="actions">
+              <button *ngIf="!food.isPlate" (click)="addFoodToCart(food.id, food.name, food.servingSize, food.servingDescription)"><fa-icon [icon]="faCartShopping"></fa-icon></button>
+              <button (click)="removeFood(food.trackingId, food.name, meal.id)"><fa-icon [icon]="faTimes"></fa-icon></button>
+            </div>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class=" shopping-cart">
+        <button class="btn--dark-blue" (click)="addDayToShoppingList()">
+          Add to Shopping List
+          <span class="icon">
+            <fa-icon [icon]="faCartShopping"></fa-icon>
+          </span>
+        </button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<div id="splash-screen" *ngIf="loading">
+  <img id="logo" src="assets/logos/FitMalta-Logo-Lite.png">
+  <ion-progress-bar type="indeterminate"></ion-progress-bar>
+</div>

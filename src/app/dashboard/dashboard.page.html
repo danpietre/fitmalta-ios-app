@@ -1,0 +1,290 @@
+<ion-content id="dashboardScreen" *ngIf="!loading" class="animate__animated animate__fadeIn" [ngClass]="widthClass">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  <ion-grid class="content">
+    <ion-row>
+      <ion-col>
+        <button (click)="toggleNavigation()" class="nav-icon home">
+          <img src="assets/nav-icon.svg">
+        </button>
+      </ion-col>
+      <ion-col size="6" style="text-align: center; display: flex; align-items: center; justify-content: center;">
+        <input style="text-align: center; font-weight: 500; background-color: transparent" [(ngModel)]="chosenDate" type="date" (ionChange)="dateChanged($event);" />
+      </ion-col>
+      <ion-col style="text-align: right;">
+        <button class="nav-icon" [routerLink]="['/my-profile']">
+          <img src="assets/dashboard-profile-icon.svg">
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row class="upgrade" *ngIf="showUpgradeButton" (click)="goToUpgrade()">
+      <ion-col>
+        <button class="btn--gold btn--small">
+          <fa-icon [icon]="faCrown" style="color: #1C3757;"></fa-icon>
+          Upgrade to Premium
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <!-- Premium weight -->
+      <ion-col>
+        <div class="weight-widget">
+          <div class="header">
+            <span class="title">Weight</span>
+            <span class="bmi">BMI {{ bmiCategoryIndex }} ({{ bmiCategory }})</span>
+          </div>
+          <div class="weight-details">
+            <div>
+              <div style="color: #fff; font-size: 50px; font-weight: 500; margin: 0; height: 60px;">{{ currentWeight }}</div>
+              <div style="color: #fff; font-size: 25px; font-weight: 400; margin: 0;">Kg</div>
+            </div>
+            <div class="body-composition" [ngClass]="{'blurred' : showUpgradeButton}">
+              <div class="metric">
+                <div class="label">Fat Mass</div>
+                <div class="value">{{bodyComposition?.summary.body_composition.fat_mass_kg}} kg</div>
+              </div>
+              <div class="metric">
+                <div class="label">Lean Body Mass</div>
+                <div class="value">{{bodyComposition?.summary.body_composition.lean_body_mass_kg}} kg</div>
+              </div>
+              <div class="metric">
+                <div class="label">Water Percentage</div>
+                <div class="value">{{bodyComposition?.summary.body_composition.water_percentage}}%</div>
+              </div>
+              <div class="metric">
+                <div class="label">Metabolic Age</div>
+                <div class="value">{{bodyComposition?.summary.body_composition.metabolic_age}}</div>
+              </div>
+            </div>
+          </div>
+          <div class="button-container" style="display: flex; gap: 20px;">
+            <button class="track-weight" (click)="openWeightTracking()" style="font-size: 12px; padding: 14px;">
+              <ion-text>Track Weight</ion-text>
+            </button>
+            <button class="track-weight" (click)="navigateToBodyComposition()" style="font-size: 12px; padding: 14px;">
+              <ion-text>Body Profile</ion-text>
+            </button>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <!-- <ion-row *ngIf="showUpgradeButton">
+      <ion-col>
+        <div class="weight-widget">
+          <div class="header">
+            <span class="title">Weight</span>
+            <span class="bmi">BMI {{ bmiCategoryIndex }} ({{ bmiCategory }})</span>
+            <span class="units">{{ weightUnit }}</span>
+          </div>
+          <div class="body">
+            <div class="starting">
+              <div class="value">{{ startingWeight }}</div>
+              <div class="label">Starting</div>
+            </div>
+            <div class="circle-holder" style="position: relative; width: 50%;">
+              <circle-progress [percent]="goalProgressPercentage" [radius]="currentWeightRadius" [outerStrokeWidth]="4" [innerStrokeWidth]="4" [outerStrokeColor]="'#ffffff'" [innerStrokeColor]="'#ccbdff'" [animation]="true" [animationDuration]="300" [titleColor]="'transparent'" [subtitleColor]="'#ffffff'" [titleFontSize]="'54'" [subtitleFontSize]="'20'" [titleFontWeight]="'500'" [backgroundPadding]="50"></circle-progress>
+              <div class="current-weight">
+                <div class="value">{{ currentWeight }}</div>
+                <div class="label">Current</div>
+              </div>
+            </div>
+            <div class="goal">
+              <div class="value">{{ goalWeight }}</div>
+              <div class="label">Goal</div>
+            </div>
+          </div>
+          <div class="button-container">
+            <button class="track-weight" (click)="openWeightTracking()">
+              <ion-text>Track Weight</ion-text>
+            </button>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row> -->
+    <ion-row>
+      <ion-col>
+        <!-- <div class="button-container">
+          <button class="btn--orange" (click)="openAIRecognition()">
+            <fa-icon [icon]="faCamera"></fa-icon>
+            Scan my Plate
+          </button>
+        </div> -->
+        <ion-col>
+          <div class="scan-plate-widget" [ngStyle]="{'background-image': 'url(' + '../assets/scan-plate.png' + ')'}" (click)="openAIRecognition()">
+            <div class="header">
+              Scan My Plate
+            </div>
+            <div class="description">
+              Let our AI recognize your plate and give you the nutritional information.
+            </div>
+          </div>
+        </ion-col>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="netCarbsMode">
+      <ion-col>
+        <div [ngClass]="{'keto-widget': dietName === 'keto', 'metabolic-widget': dietName === 'menopause'}" [routerLink]="['/food-diary']">
+          <div class="header">
+            <span class="title">{{ nutritionTitle }}</span>
+            <span class="units">g</span>
+          </div>
+          <div class="body">
+            <div>
+              <circle-progress [percent]="(dashboardData.nutrient_totals?.proteins / dashboardData.user?.recommended_intake.protein) * 100" [radius]="36" [space]="-4" [outerStrokeWidth]="4" [innerStrokeWidth]="4" [outerStrokeColor]="'#ffffff'" [innerStrokeColor]="'#' + nutritionColor" [animation]="true" [animationDuration]="300" [titleColor]="'#ffffff'" [subtitleColor]="'#ffffff'" [titleFontSize]="'30'" [title]="dashboardData.nutrient_totals?.proteins || 0" [showTitle]="true" [subtitleFontSize]="'16'" [showSubtitle]="false" [subtitle]="dashboardData.user?.recommended_intake.protein" [titleFontWeight]="'400'" [backgroundPadding]="50">
+              </circle-progress>
+              Protein
+              <div class="daily">
+                Daily {{ dashboardData.user?.recommended_intake.protein }}g
+              </div>
+            </div>
+            <div>
+              <circle-progress [percent]="(dashboardData.nutrient_totals.total_fat / dashboardData.user.recommended_intake.total_fat) * 100" [radius]="36" [space]="-4" [outerStrokeWidth]="4" [innerStrokeWidth]="4" [outerStrokeColor]="'#ffffff'" [innerStrokeColor]="'#' + nutritionColor" [animation]="true" [animationDuration]="300" [titleColor]="'#ffffff'" [subtitleColor]="'#ffffff'" [titleFontSize]="'30'" [title]="dashboardData.nutrient_totals.total_fat || 0" [showTitle]="true" [subtitleFontSize]="'16'" [showSubtitle]="false" [subtitle]="dashboardData.user.recommended_intake.total_fat" [titleFontWeight]="'400'" [backgroundPadding]="50">
+              </circle-progress>
+              Fat
+              <div class="daily">
+                Daily {{ dashboardData.user.recommended_intake.total_fat }}g
+              </div>
+            </div>
+            <div>
+              <circle-progress [percent]="(dashboardData.nutrient_totals.net_carbs / dashboardData.user.recommended_intake.net_carbs) * 100" [radius]="36" [space]="-4" [outerStrokeWidth]="4" [innerStrokeWidth]="4" [outerStrokeColor]="'#ffffff'" [innerStrokeColor]="'#' + nutritionColor" [animation]="true" [animationDuration]="300" [titleColor]="'#ffffff'" [subtitleColor]="'#ffffff'" [titleFontSize]="'30'" [title]="dashboardData['nutrient_totals']['net_carbs'] || 0 " [showTitle]="true" [subtitleFontSize]="'16'" [showSubtitle]="false" [subtitle]="dashboardData.user.recommended_intake.net_carbs || 0" [titleFontWeight]="'400'" [backgroundPadding]="50">
+              </circle-progress>
+              Carbs
+              <div class="daily">
+                Daily {{ dashboardData.user.recommended_intake.net_carbs || 0 }}g
+              </div>
+            </div>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col [routerLink]="['/food-diary']" *ngIf="!netCarbsMode">
+        <div class="calories-widget" [ngStyle]="{'background-image': 'url(' + '../assets/dashboard-food.png' + ')'}">
+          <div class="header">
+            Food
+          </div>
+          <ion-progress-bar [value]="dashboardData['consumedCaloriesPercentage'] / 100"></ion-progress-bar>
+          <div class="consumed">{{ caloriesConsumed }}</div>
+          <div class="goal">{{ recommendedCalories }} <span style="font-size: 10px;">kCal</span><br />Daily</div>
+        </div>
+      </ion-col>
+      <ion-col>
+        <div class="water-widget" [ngStyle]="{'background-image': 'url(' + '../assets/dashboard-water.png' + ')'}" (click)="showWaterIntakeModal()">
+          <div class="header">
+            Water
+          </div>
+          <ion-progress-bar [value]="water.percentage"></ion-progress-bar>
+          <div class="consumed">{{ water.intake }}</div>
+          <div class="goal">{{ water.goal.toFixed(0) }} <span style="font-size: 10px;">{{ waterUnits }}</span><br />Daily</div>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <div class="exercise-widget">
+          <div class="header">
+            <span class="title">Exercise</span>
+            <div class="burnt">
+              <span class="amount">{{ caloriesBurnt }}</span><br />
+              <span class="unit">Calories</span>
+              <br />
+              <span class="amount small">{{ healthKitStepCount }} steps ({{ healthKitCaloriesBurnt }} kCal)</span><br />
+            </div>
+          </div>
+          <div class="body">
+            <button class="track-weight" [routerLink]="['/exercise-diary']">
+              <ion-text>Track Exercise</ion-text>
+            </button>
+            <button class="track-weight" (click)="openGPS()">
+              <ion-text>GPS Tracking</ion-text>
+            </button>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <div class="recipes">
+          <swiper-container (afterinit)="swiperReady()" [slidesPerView]="1" [loop]="false" class="swiper" (slidechange)="swiperSlideChanged($event)">
+            <swiper-slide *ngFor="let recipe of recipes; index as i">
+              <div class="slide-image" [style]="{ 'background-image': 'url(' + recipe.imageUrl +')' }" (click)="openRecipeDetails(currentRecipeId)">
+                <span class="calories-per-serving">{{ recipe.caloriesPerServing }} Cal</span>
+              </div>
+            </swiper-slide>
+          </swiper-container>
+          <div class="recipes-container" *ngIf="recipes">
+            <div class="title">Recipes</div>
+            <div class="recipe-name-container">
+              <div class="recipe-name" (click)="openRecipeDetails(currentRecipeId)">
+                <span>{{ currentRecipeName }}</span>
+              </div>
+            </div>
+            <div class="indicators">
+              <div class="indicator" [ngClass]="{'active': i === currentSlide}" *ngFor="let recipe of recipes; index as i">
+                <fa-icon [icon]="faCircle"></fa-icon>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-modal #modal [canDismiss]="true" [isOpen]="isWaterModalOpen">
+    <ng-template>
+      <ion-content>
+        <div class="container" style="background-image: url(../assets/dashboard-water.png)">
+          <button class="btn--close-modal" (click)="isWaterModalOpen = false">
+            <fa-icon [icon]="faTimes" style="color: #1C3757;"></fa-icon>
+          </button>
+
+          <div>
+            <div class="title">Water</div>
+            <div class="progress">
+              <ion-progress-bar [value]="water.percentage"></ion-progress-bar>
+              <span>{{ water.intake }}</span>
+            </div>
+            <div class="new-record">
+              <span class="new-value">{{ newWaterValue }}</span>
+              <span class="new-value-unit">{{ newWaterValueUnits }}</span>
+              <div class="buttons">
+                <div>
+                  <button (click)="stepUp()">
+                    <i class="fal fa-angle-up"></i>
+                    <fa-icon [icon]="faAngleUp" style="color: #1C3757;"></fa-icon>
+                  </button>
+                </div>
+                <div>
+                  <button (click)="stepDown()">
+                    <fa-icon [icon]="faAngleDown" style="color: #1C3757;"></fa-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="submit">
+              <button (click)="submitWaterIntake()">
+                Submit
+              </button>
+            </div>
+            <div class="presets">
+              <button (click)="newWaterValue = preferredUnits === 'metric' ? 250 : 1">
+                Glass {{ glassMeasurement }}
+              </button>
+              <button (click)="newWaterValue = preferredUnits === 'metric' ? 500 : 2">
+                Bottle {{ bottleMeasurement }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+
+<div id="splash-screen" *ngIf="loading">
+  <img id="logo" src="assets/logos/FitMalta-Logo-Lite.png">
+  <ion-progress-bar type="indeterminate"></ion-progress-bar>
+</div>

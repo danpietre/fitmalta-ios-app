@@ -1,0 +1,125 @@
+#onboardingScreen {
+    ion-input {
+        &.has-focus {
+            color: #000000;
+        }
+    }
+
+    h1 {
+        text-align: left;
+        font-size: 43px;
+        font-weight: 500;
+        line-height: 45px;
+        color: var(--black);
+        letter-spacing: -0.86px;
+        padding: 0 10px;
+        max-width: 300px;
+    }
+
+    h4 {
+        text-align: left;
+        font-size: 16px;
+        color: var(--light-grey);;
+        max-width: 300px;
+        line-height: 20px;
+        padding: 0 10px;
+    }
+
+    height: 100%;
+
+    ion-item {
+        --padding-bottom: 0;
+
+        &.checkbox {
+            border: 2px solid var(--light-grey);
+            margin: 10px;
+            border-radius: 50px;
+        }
+    }
+
+    ion-label {
+        --color: var(--black);;
+        font-size: 14pt;
+        font-weight: 400;
+    }
+
+    .progress-bar-container {
+        padding: 60px 50px 20px;
+        
+        ion-progress-bar {
+            height: 4px;
+        --background: var(--light-mint);
+        --progress-background: var(--dark-mint);
+        }
+    }
+
+    .screen {
+        width: 100%;
+        padding: 0 40px;
+        min-height: 87vh;
+        position: relative;
+
+        .footer {
+            width: 80%;
+            position: absolute;
+            bottom: 10px;
+        }
+    }
+
+    .fat-storage-selection-button {
+        background-color: transparent;
+        border-radius: 20px;
+        margin: 0 auto;
+        
+        img {
+            width: 100px;
+        }
+    }
+}
+
+
+.daily-activity-modal {
+    .container {
+        background-color: var(--dark-mint);
+        height: 100%;
+        display: flex;
+        align-items: center;
+        padding: 50px;
+    }
+    
+    #explanation {
+        h5 {
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 12pt;
+            padding-left: 5px;
+            font-weight: 500;
+        }
+    
+        h2 {
+            font-size: 40px;
+            color: var(--black);
+            width: 100%;
+            text-transform: capitalize;
+        }
+    
+        p {
+            font-size: 14pt;
+            padding-top: 30px;
+            color: #fff;
+            font-weight: 400;
+            line-height: 30px;
+        }
+    
+        .confirm {
+            align-self: bottom;
+        }
+    }
+    
+    .button-container {
+        position: absolute;
+        width: 100%;
+        padding: 0 50px;
+        bottom: 40px;
+    }
+}

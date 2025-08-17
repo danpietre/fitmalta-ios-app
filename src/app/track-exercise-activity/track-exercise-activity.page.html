@@ -1,0 +1,127 @@
+<ion-content id="exerciseDiary">
+  <ion-grid class="content ion-no-padding">
+    <ion-row style="padding: 34px">
+      <ion-col class="food">
+        <button (click)="toggleNavigation()" class="nav-icon">
+          <img src="assets/nav-icon.svg">
+        </button>
+      </ion-col>
+      <ion-col size="6" style="text-align: center; display: flex; align-items: center; justify-items: center;">
+        <div class="input date" style="font-size: 18px; width: 100%; text-align: center;">
+          <ion-input type="date" [ngModel]="chosenDate"></ion-input>
+        </div>
+      </ion-col>
+      <ion-col class="flex-right">
+        <button class="close-modal" [routerLink]="['/exercise-diary']">
+          <fa-icon [icon]="faTimes"></fa-icon>
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col style="color: #fff; text-align: center; font-size: 20px; font-weight: 500; margin-bottom: 20px;">
+        Activity
+      </ion-col>
+    </ion-row>
+    <ion-row class="diary">
+      <ion-col>
+        <ion-grid>
+          <ion-row>
+            <ion-col>
+              <div class="minutes-container">
+                <div>
+                  <div class="minutes">{{ minutes }}</div>
+                  <div class="minutes-unit">Minutes</div>
+                </div>
+                <div class="buttons">
+                  <div>
+                    <button (click)="stepUp()">
+                      <fa-icon [icon]="faAngleUp"></fa-icon>
+                    </button>
+                  </div>
+                  <div>
+                    <button (click)="stepDown()">
+                      <fa-icon [icon]="faAngleDown"></fa-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <button class="simple-select" (click)="mainActivitySelectionIsOpen = true">
+                <div class="text">
+                  {{ selectedMainActivity.text }}
+                </div>
+                <span class="icon">
+                  <fa-icon [icon]="faChevronDown"></fa-icon>
+                </span>
+              </button>
+            </ion-col>
+          </ion-row>
+          <ion-row style="margin-top: 20px;">
+            <ion-col>
+              <button class="simple-select" (click)="openMotionSelections()" *ngIf="motions.length > 1">
+                <div class="text">
+                  {{ selectedMotion.text }}
+                </div>
+                <span class="icon">
+                  <fa-icon [icon]="faChevronDown"></fa-icon>
+                </span>
+              </button>
+            </ion-col>
+          </ion-row>
+          <ion-row style="margin-top: 20px;">
+            <ion-col>
+              <button [disabled]="disableSubmit" (click)="submitExercise()" class="btn--dark-blue">Submit</button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<ion-modal class="simple-select-v2" [isOpen]="mainActivitySelectionIsOpen">
+  <ng-template>
+    <div class="container">
+      <button class="btn--close-modal" (click)="mainActivitySelectionIsOpen = false;">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+
+      <ion-grid class="options">
+        <ion-row *ngFor="let option of mainActivities; let i = index">
+          <ion-col>
+            <button class="option" (click)="setSelectedMainActivity({ text: option.name, value: option.id })">
+              <span>
+                {{ option.name }}
+              </span>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ng-template>
+</ion-modal>
+
+<ion-modal class="simple-select-v2" [isOpen]="motionSelectionIsOpen">
+  <ng-template>
+    <div class="container">
+      <button class="btn--close-modal" (click)="motionSelectionIsOpen = false;">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+
+      <ion-grid class="options">
+        <ion-row *ngFor="let option of motions; let i = index">
+          <ion-col>
+            <button class="option" (click)="selectedMotion = option; motionSelectionIsOpen = false;">
+              <span>
+                {{ option.text }}
+              </span>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ng-template>
+</ion-modal>

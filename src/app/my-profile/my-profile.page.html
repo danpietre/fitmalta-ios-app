@@ -1,0 +1,290 @@
+<ion-content>
+  <app-page-header title="My Profile" backgroundColor="#1D3858"></app-page-header>
+  <ion-grid class="content">
+    <ion-row>
+      <ion-col>
+        <div class="tabs">
+          <div class="tab" *ngFor="let tab of tabs" [ngClass]="{ 'active': selectedTab === tab }" (click)="selectedTab = tab">{{ tab }}</div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col *ngIf="selectedTab === 'profile'">
+        <div>
+          <div class="form">
+            <ion-grid>
+              <ion-row>
+                <ion-col>
+                  <div class="input">
+                    <ion-item class="ion-no-padding" lines="none">
+                      <ion-label position="stacked">Full Name</ion-label>
+                      <ion-input [(ngModel)]="name" type="text"></ion-input>
+                    </ion-item>
+                  </div>
+                </ion-col>
+              </ion-row>
+              <ion-row *ngIf="dateOfBirth">
+                <ion-col>
+                  <ion-label position="stacked">Date of Birth</ion-label>
+                  <ion-input [(ngModel)]="dateOfBirth" type="date" style="border-bottom: 1px solid #979797;"></ion-input>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col>
+                  <div class="input">
+                    <ion-item class="ion-no-padding" lines="none">
+                      <ion-label position="stacked">Height <span style="color: #bfbfbf">{{ heightUnit }}</span></ion-label>
+                      <ion-input [(ngModel)]="height" type="number"></ion-input>
+                    </ion-item>
+                  </div>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col>
+                  <div class="input">
+                    <ion-item class="ion-no-padding" lines="none">
+                      <ion-label position="stacked">Goal Weight <span style="color: #bfbfbf">{{ weightUnit }}</span></ion-label>
+                      <ion-input type="number" [(ngModel)]="goal"></ion-input>
+                    </ion-item>
+                  </div>
+                </ion-col>
+              </ion-row>
+              <ion-row style="margin-top: 30px;">
+                <ion-col>
+                  <button class="simple-select" (click)="goalSelectionOpen = true;">
+                    <div class="text">
+                      {{ dietGoal.text }}
+                    </div>
+                    <span class="icon">
+                      <i class="fal fa-chevron-down"></i>
+                    </span>
+                  </button>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col>
+                  <button class="simple-select" (click)="genderSelectionOpen = true;">
+                    <div class="text">
+                      {{ sex.text }}
+                    </div>
+                    <span class="icon">
+                      <i class="fal fa-chevron-down"></i>
+                    </span>
+                  </button>
+                  <ion-item *ngIf="sex.value === 'female'" lines="none" class="checkbox">
+                    <ion-label>I am pregnant</ion-label>
+                    <ion-checkbox slot="end" [(ngModel)]="isPregnant"></ion-checkbox>
+                  </ion-item>
+                  <ion-item *ngIf="sex.value === 'female'" lines="none" class="checkbox">
+                    <ion-label>I am lactating</ion-label>
+                    <ion-checkbox slot="end" [(ngModel)]="isLactating"></ion-checkbox>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+              <!-- <ion-row>
+                  <ion-col>
+                    <button class="simple-select" (click)="openPreferredUnitsSelection()">
+                      <div class="text">
+                        {{ preferredUnits.text }}
+                      </div>
+                      <span class="icon">
+                        <i class="fal fa-chevron-down"></i>
+                      </span>
+                    </button>
+                  </ion-col>
+                </ion-row> -->
+            </ion-grid>
+          </div>
+        </div>
+      </ion-col>
+      <ion-col *ngIf="selectedTab === 'exercise'" style="padding-top: 20px;">
+        <h1>Physical Activity</h1>
+        <h4>How often do you exercise per week?</h4>
+        <div class="form">
+          <ion-grid>
+            <ion-row *ngFor="let option of physicalActivityOptions; let i = index">
+              <ion-col>
+                <button class="btn--option" [ngClass]="{ 'selected' : selectedPhysicalActivityOption === option }" style="margin-bottom: 10px;" (click)="selectedPhysicalActivityOption = option">
+                  {{option.text}}
+                </button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </ion-col>
+      <ion-col *ngIf="selectedTab === 'daily'" style="padding-top: 20px;">
+        <h1>Daily Activity</h1>
+        <h4>What’s your day like when you’re not exercising?</h4>
+        <div style="margin-top: 30px;">
+          <ion-grid>
+            <ion-row *ngFor="let option of dailyActivityOptions; let i = index">
+              <ion-col>
+                <button class="btn--option" [ngClass]="{ 'selected' : selectedDailyActivityOption === option }" style="margin-bottom: 10px;" (click)="showDailyActivityExplanation(option)">
+                  {{option.text}}
+                </button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </ion-col>
+      <ion-col *ngIf="selectedTab === 'body'">
+        <h1>Your Body</h1>
+        <h4>Where is most of the fat stored in your body?</h4>
+        <div class="form">
+          <ion-grid>
+            <ion-row *ngFor="let r of [1, 2]">
+              <ion-col *ngFor="let c of [(r === 1 ? 1 : 4), (r === 1 ? 2 : 5), (r === 1 ? 3 : 6)]">
+                <button class="fat-storage-selection-button" [ngClass]="{ selected: selectedFatStorage === c}" (click)="selectedFatStorage = c">
+                  <img [src]='"assets/BodyType0" + c + (selectedFatStorage === c ? "-Select" : "-Default") + ".svg"'>
+                </button>
+              </ion-col>
+            </ion-row>
+            <ion-row style="margin-top: 30px;">
+              <ion-col>
+                <button class="simple-select" (click)="bodyTypeSelectionOpen = true;">
+                  <div class="text">
+                    {{ bodyType.text }}
+                  </div>
+                  <span class="icon">
+                    <i class="fal fa-chevron-down"></i>
+                  </span>
+                </button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <button class="btn--mint" (click)="update()">
+          Update Profile
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="showCancelSubscription">
+      <ion-col>
+        <button class="btn--light-blue" (click)="cancelSubscription()">
+          Cancel Subscription
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <button class="btn--red" (click)="deleteAccount()">
+          Delete My Account
+        </button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<!-- Selects -->
+
+<!-- <ion-modal #modal trigger="open-goal-selector" [presentingElement]="presentingElement" class="simple-select">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Choose your diet goal</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="modal.dismiss()">Close</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <button class="option" (click)="dietGoal = option" *ngFor="let option of dietGoalSelections; let i = index">
+        <span>
+          {{ option.text }}
+        </span>
+      </button>
+    </ion-content>
+  </ng-template>
+</ion-modal> -->
+
+<ion-modal class="simple-select-v2"  [isOpen]="goalSelectionOpen">
+  <ng-template>
+    <div class="container">
+      <button class="btn--close-modal" (click)="goalSelectionOpen = false">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+
+      <ion-grid class="options">
+        <ion-row *ngFor="let option of dietGoalSelections; let i = index">
+          <ion-col>
+            <button class="option" (click)="dietGoal = option; goalSelectionOpen = false">
+              <span>
+                {{ option.text }}
+              </span>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ng-template>
+</ion-modal>
+
+
+<ion-modal class="simple-select-v2" [isOpen]="genderSelectionOpen">
+  <ng-template>
+    <div class="container">
+      <button class="btn--close-modal" (click)="genderSelectionOpen = false;">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+
+      <ion-grid class="options">
+        <ion-row *ngFor="let option of genderSelections; let i = index">
+          <ion-col>
+            <button class="option" (click)="sex = option; genderSelectionOpen = false">
+              <span>
+                {{ option.text }}
+              </span>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ng-template>
+</ion-modal>
+
+<ion-modal class="simple-select-v2" [isOpen]="bodyTypeSelectionOpen">
+  <ng-template>
+    <div class="container">
+      <button class="btn--close-modal" (click)="bodyTypeSelectionOpen = false;">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+
+      <ion-grid class="options">
+        <ion-row *ngFor="let option of bodyTypeSelections; let i = index">
+          <ion-col>
+            <button class="option" (click)="bodyType = option; bodyTypeSelectionOpen = false">
+              <span>
+                {{ option.text }}
+              </span>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ng-template>
+</ion-modal>
+
+<ion-modal [isOpen]="dailyActivityModalOpen" class="daily-activity-modal">
+  <ng-template>
+    <div class="container">
+      <button class="btn--close-modal" (click)="dailyActivityModalOpen = false">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+    
+      <div id="explanation">
+        <h5>Daily Activity</h5>
+        <h2>{{ selectedDailyActivityExplanationText }}</h2>
+        <p>{{ selectedDailyActivityExplanationDescription }}</p>
+      </div>
+    </div>
+    <div class="button-container">
+      <button class="btn--white-light confirm" (click)="confirmDailyActivity()">
+        Confirm
+      </button>
+    </div>
+  </ng-template>
+</ion-modal>

@@ -1,0 +1,117 @@
+<ion-content>
+  <app-page-header *ngIf="!loading" title="Track Plate" backgroundColor="#5FEBB6"></app-page-header>
+  <ion-grid class="recipe-details" *ngIf="!loading">
+    <ion-row>
+      <ion-col class="recipe-header">
+        <h6 style="font-size: 14px; font-weight: 700;">Serving:&nbsp;&nbsp;<b>{{ plate.serving_size }} {{ plate.serving_unit }}</b></h6>
+        <div class="servings">
+          <ion-select placeholder="Serving" interface="action-sheet" [(ngModel)]="numberOfServings">
+            <ion-select-option *ngFor="let n of [1,2,3,4,5]" [value]="n">{{ n }} {{ n === 1 ? "serving" : "servings"}}</ion-select-option>
+          </ion-select>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <h4 class="title">{{ plate.name }}</h4>
+        <div class="calories">
+          {{ totalCalories }} Kcal
+        </div>
+      </ion-col>
+      <ion-col size="6" class="button-container" style="margin-top: 20px;">
+        <button *ngIf="meal.id > 0" class="btn btn--mint" (click)="trackPlate()">
+          Add to {{ meal.name }}
+        </button>
+        <button *ngIf="!meal.id" class="btn btn--mint" (click)="mealChoiceIsOpen = true">
+          Add to Diary
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <p style="font-size:12px;">
+          Please note that the exact nutritional values may vary depending on the specific quantity and brands/ingredients used.
+        </p>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <div class="border"></div>
+  <ion-grid *ngIf="!loading">
+    <ion-row>
+      <ion-col>
+        <div class="label" style="text-align: center; font-size: 14px; font-weight: 500;">Protein</div>
+        <div class="value" style="text-align: center;">{{ computedNutrients?.protein }}g</div>
+      </ion-col>
+      <ion-col>
+        <div class="label" style="text-align: center; font-size: 14px; font-weight: 500;">Carbs</div>
+        <div class="value" style="text-align: center;">{{ computedNutrients?.totalCarbs }}g</div>
+      </ion-col>
+      <ion-col>
+        <div class="label" style="text-align: center; font-size: 14px; font-weight: 500;">Fiber</div>
+        <div class="value" style="text-align: center;">{{ computedNutrients?.fibre }}g</div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="traffic-lights">
+        <div class="traffic-light" [ngClass]="trafficLights?.totalFatClass">
+          <div class="label">Fat</div>
+          <div class="value">{{ computedNutrients?.totalFat }}g</div>
+          <div class="low-med-high">{{ trafficLights?.totalFatStatus }}</div>
+        </div>
+        <div class="traffic-light" [ngClass]="trafficLights?.saturatedFatClass">
+          <div class="label">Saturated</div>
+          <div class="value">{{ computedNutrients?.saturatedFat }}g</div>
+          <div class="low-med-high">{{ trafficLights?.saturatedFatStatus }}</div>
+        </div>
+        <div class="traffic-light" [ngClass]="trafficLights?.sugarsClass">
+          <div class="label">Sugar</div>
+          <div class="value">{{ computedNutrients?.sugars }}g</div>
+          <div class="low-med-high">{{ trafficLights?.sugarsStatus }}</div>
+        </div>
+        <div class="traffic-light" [ngClass]="trafficLights?.saltClass">
+          <div class="label">Salt</div>
+          <div class="value">{{ computedNutrients?.salt }}g</div>
+          <div class="low-med-high">{{ trafficLights?.saltStatus }}</div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-grid class="recipe-ingredients" *ngIf="!loading">
+    <ion-row>
+      <ion-col>
+        <h4>Ingredients</h4>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <ul>
+          <li class="ingredient" *ngFor="let ingredient of plate.ingredients">
+            {{ ingredient.name }}
+          </li>
+        </ul>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<ion-modal class="simple-select-v2" [isOpen]="mealChoiceIsOpen">
+  <ng-template>
+    <div class="container">
+      <button class="btn--close-modal" (click)="mealChoiceIsOpen = false;">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+
+      <ion-grid class="options">
+        <ion-row *ngFor="let option of mealOptions; let i = index">
+          <ion-col>
+            <button class="option" (click)="setSelection(option)">
+              <span>
+                Add to {{ option.name }}
+              </span>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ng-template>
+</ion-modal>

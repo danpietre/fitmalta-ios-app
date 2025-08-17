@@ -1,0 +1,24 @@
+<ion-content class="ion-padding ai-intro-content">
+  <button class="btn--close-modal" (click)="goBack()">
+    <fa-icon [icon]="faTimes" style="color: #1C3757;"></fa-icon>
+  </button>
+  <div class="ai-intro-wrapper" style="margin-top: 110px;">
+    <img src="assets/aicoach.png" class="ai-coach-logo" alt="AI Coach" />
+
+    <h1>Meet Your AI Coach</h1>
+    <p>
+      This isn’t just a fitness app — it’s your own virtual coach,  
+      trained to push, support, and motivate you based on your style.
+    </p>
+
+    <p>
+      Whether you need discipline, calm, or good vibes — your AI Coach adapts.
+    </p>
+
+    <ion-img src="assets/coaches.png" class="trainers-preview"></ion-img>
+
+    <ion-button expand="block" color="primary" routerLink="/choose-coach" class="next-button">
+      Choose Your Coach
+    </ion-button>
+  </div>
+</ion-content>

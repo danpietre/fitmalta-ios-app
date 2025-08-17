@@ -1,0 +1,117 @@
+
+#exerciseDiary {
+    .content {
+        background-color: #7CE0DD;
+        width: 100%;
+        height: 100vh;
+        padding-top: 50px;
+
+        .date {
+            color: #ffffff;
+        }
+
+        ion-datetime {
+            padding: 0;
+            font-weight: 500;
+            color: #fff;
+            font-size: 20px;
+        }
+        
+        .nav-icon {
+            background-color: transparent;
+        }
+
+        .close-modal {
+            font-size: 28px;
+            border-radius: 16px;
+            color: #302334;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 14px;
+            height: 50px;
+        }
+    }
+
+    .diary {
+        background-color: #1C3757;
+        border-top-right-radius: var(--card-border-radius);
+        border-top-left-radius: var(--card-border-radius);
+        padding: 34px;
+        padding-bottom: 100px;
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .button-container {
+            margin-top: 30px;
+        }
+    }
+
+    .diary--records {
+        background-color: #fff;
+        border-top-right-radius: var(--card-border-radius);
+        border-top-left-radius: var(--card-border-radius);
+        padding: 34px;
+        margin-top: -50px;
+        padding-bottom: 20%;
+
+        .record {
+            background-color: #f2f2f2;
+            border-radius: 10px;
+            padding: 20px;
+            display: grid;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+
+            grid-template-columns: 1fr 4fr 1fr;
+
+            .icon {
+                width: 46px;
+
+                img {
+                    border-radius: 10px;
+                }
+            }
+
+            .details {
+                padding-left: 10px;
+                .exercise {
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: var(--black);
+                    margin-bottom: 2px;
+                }
+
+                .calories {
+                    font-size: 12px;
+                    font-weight: 500;
+                    color: var(--light-grey);
+                }
+            }
+
+            button {
+                color: var(--dark-blue);
+                border: 2px solid var(--dark-blue);
+                border-radius: 100px;
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+                text-align: center;
+                padding: 0;
+            }
+        }
+    }
+
+    .empty-state {
+        text-align: center;
+        color: var(--light-grey);
+        margin-top: 20px;
+    }
+}

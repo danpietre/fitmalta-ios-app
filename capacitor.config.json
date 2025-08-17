@@ -1,0 +1,8 @@
+{
+    "appId": "com.fitmalta.app",
+    "appName": "fitmalta",
+    "webDir": "www",
+    "server": {
+        "androidScheme": "https"
+    }
+}

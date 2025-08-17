@@ -1,0 +1,160 @@
+#login-screen {
+    background-color: var(--dark-blue);
+    height: 100%;
+    width: 100%;
+    padding: 0 10%;
+    overflow: scroll;
+  
+    .logo-container {
+      padding-top: 30%;
+      width: 100%;
+    }
+  
+    .login-form-container {
+      padding-top: 30%;
+  
+      input {
+        display: block;
+        width: 100%;
+        border: none;
+        padding: 15px;
+        background-color: transparent !important;
+        color: #fff;
+        opacity: 0.8;
+        border-bottom: 1px solid #fff;
+        margin-bottom: 20px;
+        border-radius: 5px;
+  
+        &::placeholder {
+          color: rgba($color: #fff, $alpha: 0.5);
+        }
+  
+        &:focus{
+          box-shadow: none;
+          outline: none;
+        }
+
+        &:-webkit-autofill,
+        &:-webkit-autofill:hover, 
+        *:-webkit-autofill:focus, 
+        *:-webkit-autofill:active{
+          background-color: transparent !important;
+        }
+      }
+    }
+  
+    .login-buttons-container {
+      margin-top: 20%;
+  
+      button {
+        font-size: 17px;
+        width: 100%;
+        height: 60px;
+        margin-bottom: 20px;
+        border-radius: 50px;
+        border: 1px solid #fff;
+        
+        &.login {
+          background: #fff;
+          font-weight: 500;
+          position: relative;
+  
+          .icon {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 30px;
+          }
+        }
+  
+        &.register {
+          background: transparent;
+          color: #fff;
+        }
+      }
+    }
+  }
+  
+  #register-screen {
+    background-color: #1C3757;
+    height: 100%;
+    width: 100%;
+    padding: 0 10%;
+    overflow: scroll;
+  
+    .logo-container {
+      padding-top: 30%;
+      width: 100%;
+  
+      img {
+        height: 90px;
+      }
+    }
+  
+    .login-form-container {
+      padding-top: 10%;
+  
+      input {
+        display: block;
+        width: 100%;
+        border: none;
+        padding: 15px 5px;
+        background-color: transparent;
+        color: #fff;
+        opacity: 0.8;
+        border-bottom: 1px solid #fff;
+        margin-bottom: 20px;
+        border-radius: 0;
+  
+        &::placeholder {
+          color: rgba($color: #fff, $alpha: 0.5);
+        }
+  
+        &:focus{
+          box-shadow: none;
+          outline: none;
+        }
+      }
+    }
+  
+    .login-buttons-container {
+      margin-top: 20%;
+  
+      button {
+        font-size: 17px;
+        width: 100%;
+        height: 60px;
+        margin-bottom: 20px;
+        border-radius: 50px;
+        border: 1px solid #fff;
+        
+        &.login {
+          background: #fff;
+          font-weight: 500;
+          position: relative;
+  
+          .icon {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 30px;
+          }
+        }
+  
+        &.register {
+          background: transparent;
+          color: #fff;
+        }
+      }
+    }
+  }
+  
+  .forgot-password-link {
+    text-align: center;
+    opacity: 0.5;
+
+    a {
+      color: #fff !important;
+      text-decoration: none !important;
+    }
+  }

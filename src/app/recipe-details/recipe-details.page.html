@@ -1,0 +1,67 @@
+<ion-content *ngIf="!!recipe">
+  <app-page-header title="" [backgroundImage]="recipe.photo_url"></app-page-header>
+  <ion-grid class="recipe-details">
+    <ion-row>
+      <ion-col class="recipe-header">
+        <div class="calories">
+          {{ totalCalories }} Kcal
+        </div>
+        <div>
+          <button class="favourite selected" (click)="addToFavourites()">
+            <fa-icon [icon]="faHeart" style="color: red;"></fa-icon>
+          </button>
+          <button class="btn-shopping-cart" (click)="addRecipeToCart()">
+            <fa-icon [icon]="faShoppingCart" style="color: #fff;"></fa-icon>
+          </button>
+        </div>
+        <div class="servings">
+          <ion-select placeholder="Serving" interface="action-sheet" [(ngModel)]="numberOfServings">
+            <ion-select-option *ngFor="let n of [1,2,3,4,5,6,7,8,9,10]" [value]="n">{{ n }} serving{{ n === 1 ? "" : "s"}}</ion-select-option>
+          </ion-select>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <h4 class="title">{{ recipe.name }}</h4>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="prep">
+        <p *ngIf="recipe.preparation_time">Prep Time: {{recipe.preparation_time}} mins</p>
+        <p *ngIf="recipe.cooking_time">Cooking Time:  {{recipe.cooking_time}} mins</p>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <div class="border"></div>
+  <ion-grid class="recipe-ingredients">
+    <ion-row>
+      <ion-col>
+        <h4>Ingredients</h4>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <div class="ingredient" *ngFor="let ingredient of recipe.ingredients">
+          {{ (ingredient.specified_qty / recipe.servings) * numberOfServings }}
+          {{ ingredient.specified_measurement_object.measurement_name }}
+          <span [innerHTML]="ingredient.html_name"></span>
+          {{ ingredient.instruction }}
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <div class="border"></div>
+  <ion-grid class="recipe-ingredients">
+    <ion-row>
+      <ion-col>
+        <h4>Instructions</h4>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <div class="instructions" [innerHTML]="recipe.instruction_steps"></div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

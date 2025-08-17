@@ -1,0 +1,60 @@
+.barcode-btn-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    font-size: 14px;
+    
+    .barcode-btn {
+        display: flex;
+        font-size: 50px;
+        background: var(--dark-mint);
+        color: #fff;
+        padding: 30px;
+        text-align: center;
+        border-radius: 100px;
+        width: 100px;
+        height: 100px;
+        align-items: center;
+        justify-content:center;
+    }
+}
+
+.nutriscore {
+    display: flex;
+    justify-content: center;
+    margin: 16px 0;
+  }
+  
+  .letter {
+    width: 50px;
+    height: 80px;
+    line-height: 80px;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+    transition: transform 0.3s, box-shadow 0.3s;
+    z-index: 1;
+    position: relative;
+  }
+  
+  .letter:first-child {
+    border-radius: 8px 0 0 8px;
+  }
+
+  .letter:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+  
+  .a { background-color: #007a2f; }   /* Dark Green */
+  .b { background-color: #84bd00; }   /* Light Green */
+  .c { background-color: #ffeb3b; color: black; }   /* Yellow */
+  .d { background-color: #ff9800; }   /* Orange */
+  .e { background-color: #e60000; }   /* Red */
+  
+  .letter.active {
+    transform: scale(1.2);
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  

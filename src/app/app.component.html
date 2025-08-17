@@ -1,0 +1,110 @@
+<ion-app [ngClass]="widthClass">
+  <ion-split-pane contentId="main-content">
+    <ion-menu contentId="main-content" type="overlay" class="menu">
+      <ion-content>
+        <ion-grid class="ion-no-padding">
+          <ion-row>
+            <ion-col class="logo-container">
+              <img id="logo" src="assets/logos/FitMalta-Logo-Lite.png" height="35">
+              <button class="icon" (click)="closeMenu()" style="color: #1C3757;">
+                <fa-icon [icon]="faArrowLeft" style="color: #1C3757;"></fa-icon>
+              </button>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <h4 class="nav-title progress">Progress</h4>
+              <div class="nav-item" [routerLink]="['dashboard']" (click)="closeMenu()">
+                <img src="assets/nav/dashboard.svg" /> Dashboard
+              </div>
+              <!-- <div class="nav-item" [routerLink]="['ai-coach-intro']" (click)="closeMenu()">
+                <img src="assets/nav/dashboard.svg" /> AI Coach Intro
+              </div>-->
+              <div class="nav-item" (click)="navigateToBodyComposition()">
+                <img src="assets/nav/dashboard.svg" /> My Body Profile
+              </div> 
+              <div class="nav-item" [routerLink]="['my-progress']" (click)="closeMenu()">
+                <img src="assets/nav/progress.svg" /> My Progress
+              </div>
+              <div class="nav-item" [routerLink]="['exercise-diary']" (click)="closeMenu()">
+                <img src="assets/nav/exercise.svg" /> Exercise Tracking
+              </div>
+              <div class="section-divider"></div>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <h4 class="nav-title food">Food</h4>
+              <div class="nav-item" [routerLink]="['food-diary']" (click)="closeMenu()">
+                <img src="assets/nav/food-tracker.svg" /> Food Tracker
+              </div>
+              <div class="nav-item" (click)="openBarcodeScanner()">
+                <img src="assets/nav/barcode.svg" /> Barcode Scanner
+              </div>
+              <div class="nav-item" (click)="navigateToNutriscore()">
+                <img src="assets/nav/barcode.svg" /> NutriScore
+              </div>
+              <div class="nav-item" (click)="navigateToShopping()">
+                <img src="assets/nav/shopping-cart.svg" /> Shopping List
+              </div>
+              <div class="nav-item" [routerLink]="['recipes']" (click)="closeMenu()">
+                <img src="assets/nav/recipes.svg" /> Recipes
+              </div>
+              <div class="section-divider"></div>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <h4 class="nav-title diet">Diet</h4>
+              <div class="nav-item" [routerLink]="['keto']" (click)="closeMenu()">
+                <img src="assets/nav/keto.svg" /> Keto Calculator
+              </div>
+              <div class="nav-item" [routerLink]="['metabolic']" (click)="closeMenu()">
+                <img src="assets/nav/metabolic.svg" /> Metabolic Calculator
+              </div>
+              <div class="nav-item" [routerLink]="['start-mealplan']" (click)="closeMenu()">
+                <img src="assets/nav/diet-plan.svg" /> Start Diet Plan
+              </div>
+              <div class="section-divider"></div>
+              <a class="nav-item" href="https://fitmalta.app/terms-of-service" (click)="closeMenu()" target="_blank">
+                <img src="assets/nav/file-light.svg" /> Terms of Service
+              </a>
+              <a class="nav-item" href="https://fitmalta.app/privacy-policy" (click)="closeMenu()" target="_blank">
+                <img src="assets/nav/file-light.svg" /> Privacy Policy
+              </a>
+              <a class="nav-item" href="https://www.fitmalta.app/terms-of-use-eula/" (click)="closeMenu()" target="_blank">
+                <img src="assets/nav/file-light.svg" /> Terms of Use (EULA)
+              </a>
+              <div class="nav-item" [routerLink]="['app-resources']" (click)="closeMenu()">
+                <img src="assets/nav/file-light.svg" /> Resources
+              </div>
+              <div class="section-divider"></div>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col class="footer">
+              <div class="nav-item" (click)="logout()">
+                <img src="assets/nav/logout.svg" /> Log out
+              </div>
+              <div class="nav-item">
+                <a href="https://www.fitmalta.app/faqs/" target="_blank">
+                  <img src="assets/nav/faqs.svg" /> FAQ
+                </a>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-content>
+    </ion-menu>
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+  <ion-modal [isOpen]="!connectedToNetwork" [canDismiss]="false" class="no-connection">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <img src="assets/no-connection.svg" class="image"/>
+        <div class="title">Oops!</div>
+        <p>No internet connection found.<br/>Check your connection</p>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-app>

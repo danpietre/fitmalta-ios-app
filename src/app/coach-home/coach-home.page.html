@@ -1,0 +1,71 @@
+<ion-content class="ion-padding">
+  <div class="coach-container">
+    <img [src]="coach?.avatar" class="coach-avatar" alt="Coach avatar" />
+
+    <h2>Welcome back, {{userName}}!</h2>
+    <p class="coach-tagline">I’m {{ coach?.name }} — {{ coach?.tagline }}</p>
+
+    <!-- Stats Section -->
+    <ion-card class="stats-card">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="value">24%</div>
+          <div class="label">Body Fat</div>
+          <div class="target">Ideal: 14–20%</div>
+          <div class="status danger">High</div>
+        </div>
+        <div class="stat">
+          <div class="value">32</div>
+          <div class="label">Metabolic Age</div>
+          <div class="target">Target: 25</div>
+          <div class="status warning">Slightly Elevated</div>
+        </div>
+        <div class="stat">
+          <div class="value">28.5</div>
+          <div class="label">BMI</div>
+          <div class="target">Ideal: 18.5–24.9</div>
+          <div class="status danger">Overweight</div>
+        </div>
+
+        <div class="stat" *ngIf="showMoreStats">
+          <div class="value">1650</div>
+          <div class="label">BMR</div>
+          <div class="target">Normal</div>
+          <div class="status good">Good</div>
+        </div>
+        <div class="stat" *ngIf="showMoreStats">
+          <div class="value">58%</div>
+          <div class="label">Water %</div>
+          <div class="target">Ideal: 50–65%</div>
+          <div class="status good">Normal</div>
+        </div>
+        <div class="stat" *ngIf="showMoreStats">
+          <div class="value">41%</div>
+          <div class="label">Muscle Mass</div>
+          <div class="target">Target: 40%+</div>
+          <div class="status good">Excellent</div>
+        </div>
+      </div>
+
+      <ion-button size="small" fill="clear" (click)="showMoreStats = !showMoreStats">
+        {{ showMoreStats ? 'Show Less' : 'Show More' }}
+      </ion-button>
+    </ion-card>
+
+    <!-- CTA Section -->
+    <ion-card class="action-card cta-workout" (click)="startWorkout()">
+      <ion-card-title>💪 Start Workout</ion-card-title>
+      <ion-card-content>Get a personalised workout session based on your goals and energy level.</ion-card-content>
+    </ion-card>
+
+    <ion-card class="action-card cta-meal">
+      <ion-card-title>🥗 Prepare a Meal Plan</ion-card-title>
+      <ion-card-content>Let me build a healthy meal plan tailored to your taste and goals.</ion-card-content>
+    </ion-card>
+
+    <ion-card class="action-card cta-plate">
+      <ion-card-title>🤔 Choose the Best Plate</ion-card-title>
+      <ion-card-content>Tell me what you’re about to eat and I’ll help you make the best choice.</ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

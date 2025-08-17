@@ -1,0 +1,58 @@
+<ion-content>
+  <app-page-header title="Shopping List" backgroundColor="#1C3756"></app-page-header>
+
+  <ion-grid *ngIf="shoppingList.length === 0">
+    <ion-row>
+      <ion-col style="text-align: center; margin-top: 50px;">
+        Your shopping list is empty
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-grid class="shopping-list">
+    <ion-row>
+      <ion-col>
+        <div *ngFor="let category of categories | keyvalue">
+          <div class="shopping-category" *ngIf="category.key && category.value.length > 0">
+            <h3>{{ category.key }}</h3>
+            <ion-list lines="none">
+              <ion-item-sliding *ngFor="let item of category.value" [class]="{'is-done': item.is_done}">
+                <ion-item-options side="end">
+                  <ion-item-option color="danger" expandable (click)="delete(item.id)">
+                    <ion-icon slot="icon-only" name="trash"></ion-icon>
+                  </ion-item-option>
+                </ion-item-options>
+                <ion-item (ionChange)="toggleItem(item.id)" *ngIf="!item.is_done">
+                  <ion-checkbox slot="start" [(ngModel)]="item.is_done"></ion-checkbox>
+                  <span class="item-description">{{item.name}} <span class="unit"><br/>{{item.qty}}</span></span>
+                </ion-item>
+              </ion-item-sliding>
+            </ion-list>
+          </div>
+        </div>
+        <div class="shopping-category" *ngIf="doneItems.length > 0">
+          <h3>Completed Items</h3>
+          <ion-list lines="none">
+            <ion-item-sliding *ngFor="let item of doneItems" [class]="{'is-done': item.is_done}">
+              <ion-item-options side="end">
+                <ion-item-option color="danger" expandable (click)="delete(item.id)">
+                  <ion-icon slot="icon-only" name="trash"></ion-icon>
+                </ion-item-option>
+              </ion-item-options>
+              <ion-item (ionChange)="toggleItem(item.id)">
+                <ion-checkbox slot="start" [(ngModel)]="item.is_done"></ion-checkbox>
+                <span class="item-description">{{item.name}} <span class="unit">| {{item.qty}}</span></span>
+              </ion-item>
+            </ion-item-sliding>
+          </ion-list>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <button class="btn--mint" *ngIf="shoppingList.length > 0" (click)="clearShoppingList()">Clear Shopping List</button>
+        <button style="margin-top: 20px;"class="btn--mint" *ngIf="doneItems.length > 0" (click)="clearDoneShoppingList()">Remove Checked Items</button>
+        <!-- <button style="margin-top: 20px;"class="btn--light-blue" *ngIf="shoppingList.length > 0" (click)="sendShoppingList()">Email Shopping List</button> -->
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

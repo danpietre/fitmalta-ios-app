@@ -1,0 +1,67 @@
+<ion-content id="exerciseDiary">
+  <ion-grid class="content ion-no-padding">
+    <ion-row style="padding: 34px">
+      <ion-col class="food">
+        <button (click)="toggleNavigation()" class="nav-icon">
+          <img src="assets/nav-icon.svg">
+        </button>
+      </ion-col>
+      <ion-col size="6" style="text-align: center; display: flex; align-items: center; justify-items: center;">
+        <div class="input date" style="font-size: 18px; width: 100%; text-align: center;">
+          <input style="background-color: transparent; border:none" type="date" name="datepicker" id="datepicker" [ngModel]="chosenDate">
+        </div>
+      </ion-col>
+      <ion-col class="flex-right">
+        <button class="close-modal"  (click)="back()">
+          <fa-icon [icon]="faTimes"></fa-icon>
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row class="diary">
+      <ion-col>
+        <h1>Exercise Diary</h1>
+        <ion-grid>
+          <ion-row class="button-container">
+            <ion-col>
+              <button [routerLink]="['/track-exercise-activity']" class="btn--light-blue">Activity</button>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col class="button-container">
+              <button (click)="openGymTracker()" class="btn--light-blue">Gym</button>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col class="button-container">
+              <button [routerLink]="['/exercise-plans']" class="btn--transparent-light-blue">Start Exercise Plan</button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>  
+      </ion-col>
+    </ion-row>
+    <ion-row class="diary--records">
+      <ion-col *ngIf="todaysExercises.length > 0">
+        <div class="record" *ngFor="let record of todaysExercises">
+          <div class="icon"><img [src]="record.icon"/></div>
+          <div class="details">
+            <div class="exercise">{{ record.duration }}m {{ record.name }}</div>
+            <div class="calories">{{ record.calories }} Calories Burnt</div>
+          </div>
+          <div>
+             <button *ngIf="record.type !== 'gps'" (click)="deleteActivityTracking(record.trackingId)">
+               <fa-icon [icon]="faTimes"></fa-icon>
+             </button>
+             <button *ngIf="record.type === 'gps'" (click)="deleteGPSTracking(record.trackingId)">
+               <fa-icon [icon]="faTimes"></fa-icon>
+             </button>
+          </div>
+        </div>
+      </ion-col>
+      <ion-col *ngIf="todaysExercises.length === 0">
+        <div class="empty-state">
+          No Exercises Recorded Today
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

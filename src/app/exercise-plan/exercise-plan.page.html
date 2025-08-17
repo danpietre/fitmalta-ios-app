@@ -1,0 +1,45 @@
+<ion-content *ngIf="!!exercisePlan">
+  <app-page-header [backgroundImage]="exercisePlan.image_url"></app-page-header>
+
+  <ion-grid class="content">
+    <ion-row>
+      <ion-col>
+        <div class="name">
+          {{ exercisePlan.name }}
+        </div>
+      </ion-col>
+      <ion-col class="flex-right">
+        <button class="close-modal" [routerLink]="['/exercise-plans']">
+          <fa-icon [icon]="faTimes"></fa-icon>
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <div class="tabs">
+          <div class="tab" *ngFor="let tab of tabs" [ngClass]="{ 'active': selectedTab === tab }" (click)="selectedTab = tab">{{ tab }}</div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="tab-container" *ngIf="selectedTab === 'info'">
+        <h3>Overview</h3>
+        {{ exercisePlan.overview }}
+        <h3>Hints & Tips</h3>
+        {{ exercisePlan.hints_and_tips }}
+      </ion-col>
+
+      <ion-col class="tab-container" *ngIf="selectedTab !== 'info'">
+        <div *ngIf="dayExercises">
+          <div class="exercise" *ngFor="let item of dayExercises" [routerLink]="['/track-exercise-gym/',item.exercise.id]">
+            <img [src]="item.exercise.gif_image_url" alt="">
+            {{ item.exercise.name }}
+          </div>
+        </div>
+        <div class="rest-day" *ngIf="!dayExercises">
+          Rest Day
+        </div>
+      </ion-col>
+    </ion-row>
+</ion-grid>
+</ion-content>

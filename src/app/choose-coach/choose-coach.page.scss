@@ -1,0 +1,40 @@
+.choose-coach-content {
+    text-align: center;
+  
+    .intro {
+      margin-bottom: 1.5rem;
+  
+      h2 {
+        font-size: 1.6rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+  
+      p {
+        color: #666;
+        font-size: 1rem;
+      }
+    }
+  
+    .coach-card {
+      text-align: center;
+      border-radius: 20px;
+  
+      .coach-img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin: 1rem auto;
+      }
+  
+      ion-card-title {
+        font-size: 1.2rem;
+      }
+  
+      ion-card-content {
+        font-size: 0.9rem;
+      }
+    }
+  }
+  

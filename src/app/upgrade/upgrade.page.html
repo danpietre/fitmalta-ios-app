@@ -1,0 +1,88 @@
+<div id="mainContainer" class="container">
+  <button class="btn--close-modal" (click)="closeSelector()">
+    <i class="fal fa-times"></i>
+    <fa-icon [icon]="faTimes" style="color: #1C3757;"></fa-icon>
+  </button>
+  <div style="display: flex; margin-top: 50px;">
+    <h4 class="title"><span>Unlock</span><br />Premium</h4>
+    <img id="lock" src="assets/logos/FitMalta-Logo-Lite-small.png" height="35">
+  </div>
+  <p class="top-paragraph">
+    Well-Known Diets, Custom Programs, and Advanced Tools to Help You Achieve Your Goals
+  </p>
+
+  <!-- <table class="features">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Free</th>
+        <th>Premium</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="feature" *ngFor="let feature of features">
+        <td>
+          <div class="feature-title" style="color: #1C3757;">{{ feature.title }}</div>
+          <div class="description" *ngIf="feature.description" style="color: #1C3757;">{{ feature.description }}</div>
+        </td>
+        <td class="tick-container">
+          <fa-icon *ngIf="feature.free" [icon]="faCheck"></fa-icon>
+          <span class="feature-terms">{{ feature.terms }}</span>
+        </td>
+        <td class="tick-container">
+          <fa-icon [icon]="faCheck"></fa-icon>
+        </td>
+      </tr>
+    </tbody>
+  </table> -->
+
+  <div class="buttons" *ngIf="MONTHLYPACKAGE && YEARLYPACKAGE">
+  <!-- <div class="buttons"> -->
+    <!-- <button (click)="purchase(sku)" class="btn" *ngFor="let sku of skus">
+      {{ sku.product.title }} - {{ sku.product.price | number: '1.0-2' | currency: sku.product.currencyCode }}
+      <br />
+      <p class="desc" style="font-size: 10px; margin: 0; margin-top: 5px; opacity: 0.4;">{{ sku.product.description }}</p>
+    </button> -->
+
+    <div class="pay-weekly"  (click)="purchasePackage(MONTHLYPACKAGE)">
+      <div class="card">
+        <div class="top">
+          <div class="circle">
+            <div class="week-text-big">€7.99</div>
+            <div class="week-text">per month</div>
+          </div>
+          <div class="info">
+            <div class="pay-text" style="margin-top: 45px;">pay monthly</div>
+            <div class="trial">
+              <span>10 days FREE trial</span>
+            </div>
+            <button class="buy-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pay-yearly"  (click)="purchasePackage(YEARLYPACKAGE)">
+      <div class="card">
+        <div class="top">
+          <div class="circle">
+            <div class="circle">
+              <div class="week-text-big">€4.99</div>
+              <div class="week-text">per month</div>
+            </div>
+          </div>
+          <div class="info">
+            <div class="savings-amount" style="margin-top: 20px; color: #fff;"><s>€95.88</s> €59.88</div>
+            <div class="pay-text">pay yearly</div>
+            <div class="trial">
+              <span>10 days FREE trial</span>
+            </div>
+            <div class="savings">
+              <span class="best-deal-banner">BEST DEAL</span>
+            </div>
+            <button class="buy-btn">Buy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,547 @@
+#foodDiary {
+    padding-top: 40px;
+    
+    .content {
+        background-color: #00EDB7;
+        width: 100%;
+        height: 100vh;
+
+        .date {
+            color: #ffffff;
+        }
+
+        .date {
+            padding: 0;
+            margin-top: 18px;
+            font-weight: 500;
+            color: #fff;
+            font-size: 20px;
+        }
+        
+        .nav-icon {
+            background-color: transparent;
+        }
+
+        .close-modal {
+            font-size: 28px;
+            border-radius: 16px;
+            color: #302334;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 14px;
+            height: 50px;
+        }
+    }
+
+    .calories-counter {
+        background-color: var(--dark-blue);
+        margin-top: 24px;
+        padding: 34px;
+        border-top-right-radius: var(--card-border-radius);
+        border-top-left-radius: var(--card-border-radius);
+
+        .title {
+            text-align: center;
+            color: #fff;
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        .counters {
+            display: flex;
+            justify-content: space-around;
+            justify-items: center;
+            padding-top: 15px;
+            align-items: center;
+            padding-bottom:30px;
+
+            div {
+                width: 100%;
+                text-align: center;
+                color: #718296;
+                opacity: 0.8;
+                font-size: 22px;
+                font-weight: 500;
+
+                span {
+                    margin-top: 8px;
+                    display: block;
+                    font-size: 12px;
+                    color: #5FEBB6;
+                }
+            }
+        }
+    }
+
+    .diary {
+        background-color: #fff;
+        border-top-right-radius: var(--card-border-radius);
+        border-top-left-radius: var(--card-border-radius);
+        padding: 34px;
+
+        &.push-up {
+            margin-top: -30px;
+        }
+
+        &.push-down {
+            margin-top: 30px;
+        }
+
+        .meal {
+            transition: .3s;
+            background-color: #F2F2F2;
+            margin: 10px 0;
+            padding: 20px;
+            border-radius: 10px;
+
+            &.has-food {
+                background-color: #5FEBB6;
+            }
+
+            .title {
+                transition: .3s;
+                font-size: 14px;
+                font-weight: 500;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                
+                button {
+                    background-color: #5FEBB6;
+                    padding: 8px 12px;
+                    border-radius: 20px;
+                    color: #fff;
+                    font-weight: 500;
+                }
+
+                &.has-food {
+                    color: #fff;
+                    font-size: 12px;
+                    margin-bottom: 10px;
+
+                    button {
+                        background-color: #fff;
+                        color: #5FEBB6;
+                    }
+                }
+            }
+
+            .food {
+                color: #302334;
+                font-size: 14px;
+                font-weight: 500;
+                word-wrap: break-word;
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+
+                .food-details {
+                    width: 65%;
+                }
+
+                .name {
+                    display: block;
+                }
+
+                .calories-per-serving {
+                    display: block;
+                    color: #4DCE9D;
+                    font-size: 12px;
+                }
+
+                .actions {
+                    display: flex;
+                    justify-content: space-around;
+
+                    button {
+                        border-radius: 30px;
+                        background-color: var(--dark-blue);
+                        color: #5FEBB6;
+                        width: 34px;
+                        height: 34px;
+
+                        &:nth-child(1) {
+                            margin-right: 8px;
+                        }
+
+                        &:nth-child(2) {
+                            margin-right: 4px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .shopping-cart {
+        padding: 0 34px 34px;
+
+        button {
+            color: var(--dark-mint);
+            font-size: 16px;
+            font-weight: normal;
+            position: relative;
+
+            .icon {
+                position: absolute;
+                right: 15%;
+                font-size: 20px;
+                top: 20px;
+            }
+        }
+    }
+
+    &.Metabolic {
+        .content {
+            background-color: #87A5FB;
+        }
+
+        .calories-counter {
+            .counters {
+                div {
+                    span {
+                        color: #87A5FB;
+                    }
+                }
+            }
+        }
+
+        .diary {
+            .meal {
+                &.has-food {
+                    background-color: #87A5FB;
+                }
+    
+                .title {
+                    button {
+                        background-color: #fff;
+                        color: #87A5FB;
+                    }
+    
+                    &.has-food {
+                        button {
+                            color: #87A5FB;
+                        }
+                    }
+                }
+    
+                .food {
+                    .calories-per-serving {
+                        color: #A5C3FF;
+                    }
+    
+                    .actions {
+                        button {
+                            color: #87A5FB;
+                        }
+                    }
+                }
+            }
+        }
+
+        .shopping-cart {
+            button {
+                color: #87A5FB;
+            }
+        }
+    }
+
+    &.keto {
+        .content {
+            background-color: #FCB14C;
+        }
+
+        .calories-counter {
+            .counters {
+                div {
+                    span {
+                        color: #FCB14C;
+                    }
+                }
+            }
+        }
+
+        .diary {
+            .meal {
+                &.has-food {
+                    background-color: #FCB14C;
+                }
+    
+                .title {
+                    button {
+                        background-color: #FCB14C;
+                    }
+    
+                    &.has-food {
+                        button {
+                            color: #FCB14C;
+                            background: #fff;
+                        }
+                    }
+                }
+    
+                .food {
+                    .calories-per-serving {
+                        color: #FFDDB1;
+                    }
+    
+                    .actions {
+                        button {
+                            color: #FCB14C;
+                        }
+                    }
+                }
+            }
+        }
+
+        .shopping-cart {
+            button {
+                color: #FCB14C;
+            }
+        }
+    }
+
+    .diet-name {
+        text-align: center;
+        color: #fff;
+        text-transform: capitalize;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .netcarbs-widget {
+        box-shadow: var(--card-shadow);
+        width: 100%;
+        background-color: var(--dark-blue);
+        padding: 25px;
+        border-top-left-radius: var(--card-border-radius);
+        border-top-right-radius: var(--card-border-radius);
+        margin-top: 15px;
+        padding-bottom: 65px;
+    
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+    
+            .title {
+                font-family: 'Poppins' sans-serif;
+                font-size: 20px;
+                font-weight: 500;
+                color: #fff;
+            }
+    
+            .bmi {
+                color: #FFFFFFB1;
+                font-size: 12px;
+            }
+    
+            .units {
+                background-color: #fff;
+                font-weight: 500;
+                padding: 12px 20px;
+                border-radius: 20px;
+                font-size: 20px;
+                color: var(--orange);
+            }
+        }
+    
+        .body {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-around;
+            justify-items: center;
+            align-items: center;
+    
+            div {
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                font-size: 16px;
+                font-weight: 600;
+                color: #fff;
+            }
+        }
+    
+        .track-weight {
+            width: 100%;
+            padding: 15px;
+            background-color: #fff;
+            font-family: 'Poppins' sans-serif;
+            color: var(--purple);
+            font-weight: 500;
+            border-radius: 50px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+    }
+    
+    .daily {
+        font-size: 12px !important;
+        opacity: 0.8;
+        font-weight: 400 !important;
+    }
+    
+
+    &.large, &.larger {
+        .content {
+            .date {
+                font-size: 14px;
+            }
+        }
+
+        .calories-counter {
+            .title {
+                font-size: 18px;
+            }
+    
+            .counters {
+                div {
+                    font-size: 16px;
+    
+                    span {
+                        font-size: 10px;
+                    }
+                }
+            }
+        }
+
+        .diet-name {
+            font-size: 16px;
+        }
+
+        .diary {
+            .meal {
+                .title {
+                    font-size: 12px;
+                    
+                    button {
+                        font-size: 12px;
+                    }
+    
+                    &.has-food {
+                        font-size: 10px;
+                    }
+                }
+    
+                .food {
+                    font-size: 12px;
+    
+                    .calories-per-serving {
+                        font-size: 10px;
+                    }
+                }
+            }
+        }
+
+        .shopping-cart {    
+            button {
+                font-size: 12px;
+    
+                .icon {
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+}
+
+.netcarbs-widget {
+    box-shadow: var(--card-shadow);
+    width: 100%;
+    background-color: var(--dark-blue);
+    padding: 25px;
+    border-top-left-radius: var(--card-border-radius);
+    border-top-right-radius: var(--card-border-radius);
+    margin-top: 15px;
+    padding-bottom: 65px;
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .title {
+            font-family: 'Poppins' sans-serif;
+            font-size: 20px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .bmi {
+            color: #FFFFFFB1;
+            font-size: 12px;
+        }
+
+        .units {
+            background-color: #fff;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 20px;
+            color: var(--orange);
+        }
+    }
+
+    .body {
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-around;
+        justify-items: center;
+        align-items: center;
+
+        div {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+        }
+    }
+
+    .track-weight {
+        width: 100%;
+        padding: 15px;
+        background-color: #fff;
+        font-family: 'Poppins' sans-serif;
+        color: var(--purple);
+        font-weight: 500;
+        border-radius: 50px;
+        margin-top: 10px;
+        font-size: 16px;
+    }
+}
+
+.daily {
+    font-size: 12px !important;
+    opacity: 0.8;
+    font-weight: 400 !important;
+}
+
+
+#splash-screen {
+    height: 100%;
+    width: 100%;
+    background-color: #1C3757;
+    padding: 50px;
+    text-align: center;
+
+    img {
+        width: 80%;
+        margin: 50% auto;
+        max-width: 400px;
+    }
+
+    ion-progress-bar {
+        width: 158px;
+        margin: 0 auto;
+        height: 4px;
+
+        --background: #614669;
+        --progress-background: linear-gradient(61deg, rgba(172,149,255,1) 0%, rgba(58,191,255,1) 50%, rgba(0,237,184,1) 100%);
+    }
+}

@@ -1,0 +1,98 @@
+<ion-content id="trackWeight">
+  <div class="content">
+    <button (click)="toggleNavigation()" class="nav-icon">
+      <img src="assets/nav-icon.svg">
+    </button>
+    <button class="close-button" (click)="goBack()">
+      <fa-icon [icon]="faTimes"></fa-icon>
+    </button>
+
+    <ion-grid class="header">
+      <ion-row>
+        <ion-col>
+          <h5>Track Body Measurements</h5>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <div class="weight-tracker">
+      <div class="camera-button" [style]='photo ? "background-image: url(" + photo + "); background-size: cover;" : ""'>
+        <button (click)="takePhoto()">
+          <img *ngIf="!photo" src="assets/camera.svg">
+        </button>
+      </div>
+
+      <div class="form">
+        <ion-grid>
+          <ion-row>
+            <ion-col>
+              <div class="input date">
+                <ion-datetime-button datetime="datetime" style="background: transparent;"></ion-datetime-button>
+                <ion-modal #dateModal [keepContentsMounted]="true">
+                  <ng-template>
+                    <ion-datetime [value]="chosenDate" id="datetime" [presentation]="'date'" (ionChange)="dateModal.dismiss()"></ion-datetime>
+                  </ng-template>
+                </ion-modal>
+              </div>
+              <div class="input">
+                <ion-item class="ion-no-padding" lines="none">
+                  <ion-label style="text-transform: capitalize;" position="stacked">Neck</ion-label>
+                  <ion-input [(ngModel)]="newTracking_neck" type="number" placeholder="0"></ion-input>
+                </ion-item>
+              </div>
+              <div class="input">
+                <ion-item class="ion-no-padding" lines="none">
+                  <ion-label style="text-transform: capitalize;" position="stacked">Chest</ion-label>
+                  <ion-input [(ngModel)]="newTracking_chest" type="number" placeholder="0"></ion-input>
+                </ion-item>
+              </div>
+              <div class="input">
+                <ion-item class="ion-no-padding" lines="none">
+                  <ion-label style="text-transform: capitalize;" position="stacked">Upperarm</ion-label>
+                  <ion-input [(ngModel)]="newTracking_upperarm" type="number" placeholder="0"></ion-input>
+                </ion-item>
+              </div>
+              <div class="input">
+                <ion-item class="ion-no-padding" lines="none">
+                  <ion-label style="text-transform: capitalize;" position="stacked">Bicep</ion-label>
+                  <ion-input [(ngModel)]="newTracking_bicep" type="number" placeholder="0"></ion-input>
+                </ion-item>
+              </div>
+              <div class="input">
+                <ion-item class="ion-no-padding" lines="none">
+                  <ion-label style="text-transform: capitalize;" position="stacked">Waist</ion-label>
+                  <ion-input [(ngModel)]="newTracking_waist" type="number" placeholder="0"></ion-input>
+                </ion-item>
+              </div>
+              <div class="input">
+                <ion-item class="ion-no-padding" lines="none">
+                  <ion-label style="text-transform: capitalize;" position="stacked">Hips</ion-label>
+                  <ion-input [(ngModel)]="newTracking_hips" type="number" placeholder="0"></ion-input>
+                </ion-item>
+              </div>
+              <div class="input">
+                <ion-item class="ion-no-padding" lines="none">
+                  <ion-label style="text-transform: capitalize;" position="stacked">Thigh</ion-label>
+                  <ion-input [(ngModel)]="newTracking_thigh" type="number" placeholder="0"></ion-input>
+                </ion-item>
+              </div>
+              <div class="input">
+                <ion-item class="ion-no-padding" lines="none">
+                  <ion-label style="text-transform: capitalize;" position="stacked">Calf</ion-label>
+                  <ion-input [(ngModel)]="newTracking_calf" type="number" placeholder="0"></ion-input>
+                </ion-item>
+              </div>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col style="margin-top: 30px;">
+              <button class="btn--dark-blue" (click)="submit()" [disabled]="!canSave">
+                Submit
+              </button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </div>
+  </div>
+</ion-content>

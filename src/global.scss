@@ -1,0 +1,416 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import '@ionic/angular/css/display.css';
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+
+* {
+    font-family: "Poppins", sans-serif;
+    --keyboard-offset: 0px !important;
+
+    &:focus:active {
+        box-shadow: none;
+    }
+}
+
+.ion-page {
+    background-color: #fff;
+}
+
+// components
+
+.simple-select {
+    border: 2px solid var(--light-grey);
+    text-align: center;
+    border-radius: 50px;
+    padding: 14px 20px;
+    line-height: 24px;
+    background-color: #ffffff;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 500;
+    position: relative;
+    color: var(--light-grey);
+
+    .text {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        max-width: 200px;
+        margin: 0 auto;
+        text-transform: capitalize;
+    }
+
+    .icon {
+        position: absolute;
+        top: 16px;
+        right: 30px;
+        font-size: 20px;
+    }
+
+    &.transparent {
+        background-color: transparent;
+        border: 2px solid #ffffff;
+        color: #ffffff;
+    }
+}
+
+.btn--mint {
+    transition: 0.3s;
+    width: 100%;
+    height: 60px;
+    border-radius: 50px;
+    background-color: var(--dark-mint);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 500;
+
+    .icon {
+        position: absolute;
+        top: 15px;
+        right: 30px;
+        font-size: 20px;
+        background-color: #ffffff;
+        width: 40px;
+        height: 40px;
+        border-radius: 5px;
+        color: var(--black);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    &.disabled {
+        opacity: 0.3;
+    }
+}
+
+.btn--red {
+    transition: 0.3s;
+    width: 100%;
+    height: 60px;
+    border-radius: 50px;
+    background-color: var(--red);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 500;
+
+    .icon {
+        position: absolute;
+        top: 15px;
+        right: 30px;
+        font-size: 20px;
+        background-color: #ffffff;
+        width: 40px;
+        height: 40px;
+        border-radius: 5px;
+        color: var(--black);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    &.disabled {
+        opacity: 0.3;
+    }
+}
+
+.btn--light-blue {
+    transition: 0.3s;
+    width: 100%;
+    height: 60px;
+    border-radius: 50px;
+    background-color: var(--water-blue);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1c3757;
+}
+
+.btn--transparent-light-blue {
+    transition: 0.3s;
+    width: 100%;
+    height: 60px;
+    border-radius: 50px;
+    background-color: transparent;
+    color: var(--water-blue);
+    font-size: 16px;
+    font-weight: 500;
+    border: 2px solid var(--water-blue);
+}
+
+.btn--orange {
+    transition: 0.3s;
+    width: 100%;
+    height: 60px;
+    border-radius: 50px;
+    background-color: var(--orange);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.btn--mint-light {
+    width: 100%;
+    height: 60px;
+    border-radius: 50px;
+    border: 2px solid var(--dark-mint);
+    color: var(--black);
+    background-color: #ffffff;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.btn--transparent {
+    width: 100%;
+    height: 60px;
+    border-radius: 50px;
+    border: 2px solid #ffffff;
+    color: var(--black);
+    background-color: transparent;
+    font-size: 20px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.btn--mint-light {
+    width: 100%;
+    height: 60px;
+    border-radius: 50px;
+    border: 2px solid var(--dark-mint);
+    color: var(--black);
+    background-color: #ffffff;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.btn--dark-blue {
+    width: 100%;
+    height: 60px;
+    border-radius: 50px;
+    color: #ffffff;
+    background-color: var(--dark-blue);
+    font-size: 20px;
+    font-weight: 500;
+
+    &:disabled {
+        opacity: 0.5;
+    }
+}
+
+.btn--white-light {
+    width: 100%;
+    height: 60px;
+    border-radius: 50px;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    background-color: transparent;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.btn--gold {
+    width: 100%;
+    height: 60px;
+    border-radius: 50px;
+    border: 2px solid #ffca1c;
+    color: #000;
+    background-color: #ffca1c;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.btn--small {
+    font-size: 12px;
+    height: 40px;
+}
+
+.btn--option {
+    width: 100%;
+    height: 43px;
+    border-radius: 50px;
+    border: 2px solid var(--black);
+    color: var(--black);
+    background-color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+
+    &.selected {
+        border: 2px solid var(--dark-mint);
+        background-color: var(--dark-mint);
+        color: #ffffff;
+    }
+}
+
+.btn--close-modal {
+    font-size: 32px;
+    border-radius: 10px;
+    color: #302334;
+    background-color: #f2f2f2;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 10px;
+}
+
+.btn--modal-nav {
+    width: 52px;
+    height: 52px;
+    font-size: 34px;
+    border-radius: 10px;
+    color: #302334;
+    background-color: #f2f2f2;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.form {
+    padding: 0;
+    text-align: left;
+
+    .input {
+        margin-bottom: 10px;
+        padding-bottom: 0;
+        border-bottom: 1px solid var(--light-grey);
+        line-height: 24px;
+
+        &::placeholder {
+            --placeholder-color: rgba($color: #000000, $alpha: 0.5);
+        }
+    }
+}
+
+.flex-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+button.alert-button.alert-button-confirm {
+    font-weight: bold;
+    font-size: 16px;
+    width: 100%;
+}
+
+button.alert-button.alert-button-cancel {
+    color: #ccc;
+    font-size: 12px;
+    width: 100%;
+}
+
+swiper-container {
+    --swiper-pagination-bullet-inactive-color: var(--ion-color-step-200, #cccccc);
+    --swiper-pagination-color: var(--ion-color-primary, #3880ff);
+    --swiper-pagination-progressbar-bg-color: rgba(var(--ion-text-color-rgb, 0, 0, 0), 0.25);
+    --swiper-scrollbar-bg-color: rgba(var(--ion-text-color-rgb, 0, 0, 0), 0.1);
+    --swiper-scrollbar-drag-bg-color: rgba(var(--ion-text-color-rgb, 0, 0, 0), 0.5);
+  }
+  
+  swiper-slide {
+    display: flex;
+    position: relative;
+  
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  
+    width: 100%;
+    height: 100%;
+  
+    font-size: 18px;
+  
+    text-align: center;
+    box-sizing: border-box;
+  }
+  
+  swiper-slide img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+  
+
+  .simple-select-v2 {
+    .options {
+        margin: 103px 30px;
+        overflow: scroll;
+        height: 80vh;
+    
+        .filter {
+            border: 2px solid var(--light-grey);
+            text-align: center;
+            border-radius: 50px;
+            padding: 14px 20px;
+            line-height: 24px;
+            background-color: #ffffff;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 500;
+    
+            &:focus {
+                outline: none;
+            }
+        }
+    
+        .option {
+            width: 100%;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 16px 20px;
+            margin: 5px auto;
+            border-radius: 50px;
+            text-transform: capitalize;
+            line-height: 20px;
+            background-color: #cff9e0;
+            color: var(--black);
+        }
+    }
+  }
+
+/* General button styling for both iOS and MD */
+.picker-button.sc-ion-picker-md,
+.picker-button.sc-ion-picker-ios,
+.picker-button.ion-activated.sc-ion-picker-md,
+.picker-button.ion-activated.sc-ion-picker-ios {
+    color: var(--dark-blue);
+    font-weight: bold;
+}
+
+/* Option styling for both iOS and MD */
+.picker-opt {
+    color: var(--black);
+    opacity: 0.4;
+}
+
+.picker-opt-selected {
+    color: var(--dark-blue) !important;
+    font-weight: bold;
+    opacity: 1;
+}

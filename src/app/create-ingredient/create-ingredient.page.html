@@ -1,0 +1,72 @@
+<ion-content>
+  <app-page-header title="Create Food Item" backgroundColor="#5FEBB6"></app-page-header>
+  <ion-grid class="new-ingredient-form">
+    <ion-row>
+      <ion-col>
+        <ion-item>
+          <ion-label position="stacked">Ingredient Name</ion-label>
+          <ion-input type="text" [(ngModel)]="ingredient.name"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Barcode</ion-label>
+          <ion-input type="text" [(ngModel)]="ingredient.barcode"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Manufacturer</ion-label>
+          <ion-input type="text" [(ngModel)]="ingredient.manufacturer"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Packaging Description (Optional)</ion-label>
+          <ion-input type="text" [(ngModel)]="ingredient.packaging_description"></ion-input>
+        </ion-item>
+        <ion-item *ngIf="ingredient.packaging_description">
+          <ion-label position="stacked">Packaging Quantity</ion-label>
+          <ion-input type="number" [(ngModel)]="ingredient.packaging_quantity"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Food Labels</ion-label>
+          <ion-select multiple text-wrap interface="action-sheet" [(ngModel)]="ingredient.food_labels">
+            <ion-select-option *ngFor="let label of foodLabels; let i = index" [value]="label.id">{{ label.name }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="5">
+        <ion-item>
+          <ion-label position="stacked">Serving Qty</ion-label>
+          <ion-input type="number" [(ngModel)]="ingredient.serving_quantity"></ion-input>
+        </ion-item>
+      </ion-col>
+      <ion-col>
+        <ion-item>
+          <ion-label position="stacked">Serving Description</ion-label>
+          <ion-select [(ngModel)]="ingredient.serving_description">
+            <ion-select-option *ngFor="let servingDescription of servingDescriptions; let i = index" [value]="servingDescription">{{ servingDescription }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <ion-list>
+          <ion-list-header *ngIf="ingredient.serving_description">
+            Nutrients per {{ ingredient.serving_quantity }} {{ ingredient.serving_description }}
+          </ion-list-header>
+          <ion-list-header *ngIf="!ingredient.serving_description">
+            Nutrients per serving
+          </ion-list-header>
+          <ion-item *ngFor="let nutrient of nutrients; let i = index">
+            <ion-label>{{ nutrient['name'] }}</ion-label>
+            <ion-input slot="end" type="number" [(ngModel)]="ingredientNutrients[nutrient.ingredient_column]" class="text-right"></ion-input>
+          </ion-item>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="ingredient.serving_description">
+      <ion-col style="margin-top: 30px;">
+        <button class="btn--mint"(click)="saveIngredient()">Save Ingredient</button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

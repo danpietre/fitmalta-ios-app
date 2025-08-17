@@ -1,0 +1,11 @@
+<div class="wrapper animate__animated animate__fadeIn">
+  <app-page-header title="Start a Mealplan" backgroundColor='#5FEBB6'></app-page-header>
+
+  <div class="mealplans-container">
+    <div class="meal-plan-card" *ngFor="let mealplan of mealPlans" [routerLink]="['/mealplan-details', mealplan.id]">
+      <div class="image" [style]="{'background-image': 'url(' + mealplan.image_url + ')'}">
+      </div>
+      <div class="title">{{ mealplan.name }}</div>
+    </div>
+  </div>
+</div>

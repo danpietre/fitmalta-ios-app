@@ -1,0 +1,21 @@
+<div class="wrapper animate__animated animate__fadeIn" *ngIf="!!mealplan" [ngClass]="widthClass">
+  <app-page-header [backgroundImage]="mealplan.image_url"></app-page-header>
+  <div class="details">
+    <div class="starter">
+      <div style="text-align: right;">
+        <p><span>Starting Date:</span><br /><input style="text-align: right; font-weight: 500; background-color: transparent; border: none;" [(ngModel)]="chosenDate" type="date" (ionChange)="dateChanged($event);" /> </p>
+      </div>
+    </div>
+    <div class="title">
+      {{ mealplan.name }}
+    </div>
+    <div class="description-container">
+      {{ mealplan.description }}
+    </div>
+    <div class="start-button-container">
+      <button class="btn--mint" (click)="startMealplan()">
+        Start Mealplan
+      </button>
+    </div>
+  </div>
+</div>

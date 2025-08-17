@@ -1,0 +1,242 @@
+<ion-content>
+  <app-page-header title="Add Food Item" backgroundColor="#5FEBB6"></app-page-header>
+  <div class="food-search">
+    <div class="tabs">
+      <div *ngFor="let tab of tabs" [ngClass]="{selected: selectedTab === tab.value}" (click)="selectedTab = tab.value"
+        class="tab">
+        {{ tab.text }}
+      </div>
+    </div>
+  </div>
+
+  <div class="ingredients-tab animate__animated animate__fadeIn" *ngIf="selectedTab === 'ingredients'">
+    <ion-row>
+      <ion-col style="margin: 0 30px;">
+        <button class="simple-select" (click)="openIngredientCategorySelection()">
+          <div class="text">
+            {{ selectedIngredientCategory.text }}
+          </div>
+          <span class="icon">
+            <fa-icon [icon]="faChevronDown"></fa-icon>
+          </span>
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="search-box" style="margin: 0 30px;">
+        <input type="search" placeholder="Search" 
+          (ngModelChange)="
+            this.ingredientsSearchTermUpdate.next($event);
+            this.currentPage = 0;
+            this.ingredientsSearchResults = [];
+          "
+          [(ngModel)]="ingredientsSearchTerm" />
+        <div class="icon">
+          <fa-icon *ngIf="!ingredientsSearchTerm || ingredientsSearchTerm.length === 0" [icon]="faSearch"></fa-icon>
+          <fa-icon *ngIf="ingredientsSearchTerm && ingredientsSearchTerm.length > 0" [icon]="faTimes" (click)="clearSearch()"></fa-icon>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="ingredientsSearchResults.length === 0">
+      <ion-col>
+        <div class="barcode-btn-container">
+          <div style="text-align:center">
+            <div class="barcode-btn" (click)="openBarcodeScanner()">
+              <fa-icon [icon]="faBarcode"></fa-icon>
+            </div>
+            <br />
+            Scan Barcode
+          </div>
+        </div>
+      </ion-col>
+      <ion-col>
+        <div class="barcode-btn-container">
+          <div style="text-align:center">
+            <div class="barcode-btn" (click)="openAIRecognition()">
+              <fa-icon [icon]="faCamera"></fa-icon>
+            </div>
+            <br />
+            Scan my Plate
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="ingredientsSearchResults.length > 0">
+      <ion-col>
+        <div class="ingredient" *ngFor="let ingredient of ingredientsSearchResults"
+          [routerLink]="['/track-ingredient', meal, ingredient.id]">
+          {{ ingredient.name }}
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="currentPage < lastPage">
+      <ion-col>
+        <div class="load-more" (click)="searchIngredientByIngredientName()">Load more</div>
+      </ion-col>
+    </ion-row>
+  </div>
+
+  <div class="recipes-tab animate__animated animate__fadeIn" *ngIf="selectedTab === 'recipes'">
+    <ion-row>
+      <ion-col style="margin: 0 30px;">
+        <button class="simple-select" (click)="openRecipesCategorySelection()">
+          <div class="text">
+            {{ selectedRecipeCategory.text }}
+          </div>
+          <span class="icon">
+            <fa-icon [icon]="faChevronDown"></fa-icon>
+          </span>
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="search-box" style="margin: 0 30px;">
+        <input type="search" placeholder="Search" (keyup)="searchRecipes()" [(ngModel)]="recipesSearchTerm" />
+        <div class="icon">
+          <fa-icon *ngIf="!recipesSearchTerm || recipesSearchTerm.length === 0" [icon]="faSearch"></fa-icon>
+          <fa-icon *ngIf="recipesSearchTerm && recipesSearchTerm.length > 0" [icon]="faTimes" (click)="clearSearch()"></fa-icon>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="recipesSearchResults.length > 0">
+      <ion-col class="recipes-container">
+        <div class="recipe" *ngFor="let recipe of recipesSearchResults" (click)="openRecipe(meal, recipe.id)">
+          <div class="image" [style]="{ 'background-image': 'url(' + recipe.photo + ')'}">
+            <div class="calories">
+              {{ recipe.caloriesPerServing }} Kcal
+            </div>
+          </div>
+          <div class="name">
+            {{ recipe.name }}
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </div>
+
+  <div class="favourites-tab animate__animated animate__fadeIn" *ngIf="selectedTab === 'favourites'">
+    <ion-row style="border-bottom: 2px solid #f2f2f2;">
+      <ion-col style="margin: 0 30px;">
+        <h4>Favourite Ingredients</h4>
+        <div class="ingredient" *ngFor="let ingredient of favouriteIngredients"
+          [routerLink]="['/track-ingredient', meal, ingredient.id]">
+          {{ ingredient.name }}
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="search-box" style="margin: 0 30px;">
+        <h4>Favourite Recipes</h4>
+        <div class="recipe" *ngFor="let recipe of favouriteRecipes" [routerLink]="['/track-recipe', meal, recipe.id]">
+          <div class="image" [style]="{ 'background-image': 'url(' + recipe.photo + ')'}">
+            <div class="calories">
+              {{ recipe.caloriesPerServing }} Kcal
+            </div>
+          </div>
+          <div class="name">
+            {{ recipe.name }}
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </div>
+
+  <div class="recipes-tab animate__animated animate__fadeIn" *ngIf="selectedTab === 'restaurants'">
+    <ion-row>
+      <ion-col style="margin: 0 30px;">
+        <button class="simple-select" (click)="openRestaurantCategories()">
+          <div class="text">
+            {{ selectedRestaurantCategory }}
+          </div>
+          <span class="icon">
+            <fa-icon [icon]="faChevronDown"></fa-icon>
+          </span>
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="search-box" style="margin: 0 30px;">
+        <input type="search" placeholder="Search" (keyup)="currentRestaurantPage = 0; searchIngredientsByRestaurant()"
+          [(ngModel)]="restaurantSearchTerm" />
+        <div class="icon">
+          <fa-icon *ngIf="!restaurantSearchTerm || restaurantSearchTerm.length === 0" [icon]="faSearch"></fa-icon>
+          <fa-icon *ngIf="restaurantSearchTerm && restaurantSearchTerm.length > 0" [icon]="faTimes" (click)="clearSearch()"></fa-icon>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="restaurantIngredientsSearchResults.length > 0">
+      <ion-col>
+        <div class="ingredient" *ngFor="let ingredient of restaurantIngredientsSearchResults"
+          [routerLink]="['/track-ingredient', meal, ingredient.id]">
+          {{ ingredient.name }}
+        </div>
+      </ion-col>
+    </ion-row>
+  </div>
+</ion-content>
+
+<ion-modal class="simple-select-v2" [isOpen]="showIngredientCategorySelection">
+  <ng-template>
+    <div class="container">
+      <button class="btn--close-modal" (click)="showIngredientCategorySelection = false;">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+
+      <ion-grid class="options">
+        <ion-row *ngFor="let option of ingredientCategories; let i = index">
+          <ion-col>
+            <button class="option" (click)="clearSearch(); searchCategoryIngredients(option); showIngredientCategorySelection = false;">
+              <span>
+                {{ option.text }}
+              </span>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ng-template>
+</ion-modal>
+
+<ion-modal class="simple-select-v2" [isOpen]="showRecipesCategorySelection">
+  <ng-template>
+    <div class="container">
+      <button class="btn--close-modal" (click)="showRecipesCategorySelection = false;">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+
+      <ion-grid class="options">
+        <ion-row *ngFor="let option of recipeCategories; let i = index">
+          <ion-col>
+            <button class="option" (click)="clearSearch(); handleRecipeCategory(option); showRecipesCategorySelection = false;">
+              <span>
+                {{ option.text }}
+              </span>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ng-template>
+</ion-modal>
+
+<ion-modal class="simple-select-v2" [isOpen]="showRestaurantCategorySelection">
+  <ng-template>
+    <div class="container">
+      <button class="btn--close-modal" (click)="showRestaurantCategorySelection = false;">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+
+      <ion-grid class="options">
+        <ion-row *ngFor="let option of restaurantCategories; let i = index">
+          <ion-col>
+            <button class="option" (click)="clearSearch(); setRestaurantCategory(option); showRestaurantCategorySelection = false">
+              <span>
+                {{ option }}
+              </span>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ng-template>
+</ion-modal>

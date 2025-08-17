@@ -1,0 +1,9 @@
+{
+    "apps":
+    [
+        {
+            "appId": "c495b8f1",
+            "dependencyInstallCommand": "npm install --force"
+        }
+    ]
+}

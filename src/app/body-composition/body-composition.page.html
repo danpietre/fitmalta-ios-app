@@ -1,0 +1,49 @@
+<app-page-header title="Body Profile" backgroundColor="#5FEBB6"></app-page-header>
+
+<ion-content>
+  <!-- Your entire HTML content here -->
+  <div class="composition-container" *ngIf="bodyComposition">
+    <h2>👤 Summary</h2>
+    <div class="metrics-grid">
+      <div class="metric-card" *ngFor="let key of ['fat_mass_kg', 'lean_body_mass_kg', 'water_percentage', 'visceral_fat_level', 'metabolic_age']">
+        <h3>{{ metricsTitles[key] }}</h3>
+        <p class="value">{{ bodyComposition.summary.body_composition[key] }}</p>
+        <p class="comment">{{ bodyComposition.summary.body_composition[commentKeys[key]] }}</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>⚠️ Clinical Concerns</h2>
+      <div class="chip-container">
+        <span class="chip danger" *ngFor="let concern of bodyComposition.summary.clinical_concerns">
+          {{ concern }}
+        </span>
+      </div>
+    </div>
+    <hr>
+    <div class="section">
+      <h2>🚨 Risk Factors</h2>
+      <div class="chip-container">
+        <span class="chip warning" *ngFor="let risk of bodyComposition.summary.risk_factors">
+          {{ risk }}
+        </span>
+      </div>
+    </div>
+    <hr>
+    <div class="section">
+      <h2>📝 Overall Comment</h2>
+      <p class="overall">{{ bodyComposition.summary.overall_comment }}</p>
+    </div>
+    <hr>
+    <div class="section">
+      <h2>🎯 Goals for the Next Month</h2>
+      <div class="goal-card" *ngFor="let goal of bodyComposition.goals_next_1_month">
+        <h4>{{ goal.title }}</h4>
+        <ul>
+          <li *ngFor="let target of goal.targets">✅ {{ target }}</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

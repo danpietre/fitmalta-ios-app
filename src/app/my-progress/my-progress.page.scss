@@ -1,0 +1,177 @@
+.container {
+    background-color: var(--water-blue);
+    height: 100%;
+    width: 100%;
+    background-size: 100%;
+    background-repeat: no-repeat;
+    background-position: 73px 128%;
+    padding: 0;
+
+
+    .nav-icon {
+        background: transparent;
+    }
+
+    .close-modal {
+        font-size: 30px;
+        border-radius: 18px;
+        color: #302334;
+        background-color: #f2f2f2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 15px;
+    }
+
+    .header {
+        padding: 20px;
+        padding-top: 40px;
+        padding-bottom: 0;
+        ion-col {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-title {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+        }
+    }
+
+    .chart-container {
+        background-color: var(--dark-blue);
+        padding: 10px;
+        border: none;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+
+        .empty-state {
+            text-align: center;
+            color: #3D5F88;
+            font-size: 20px;
+            margin-bottom: 40px;
+        }
+
+        .body-part-tabs {
+            display: flex;
+            overflow-y: scroll;
+            margin: 30px 10px;
+
+            &::-webkit-scrollbar {
+                display: none;
+            } 
+
+            .tab {
+                transition: 0.5s;
+                text-transform: capitalize;
+                padding: 8px 10px;
+                border-radius: 10px;
+                font-size: 12px;
+                margin: 0 5px;
+                background: transparent;
+                color: #3D5F88;
+
+                &.active {
+                    color: #302334;
+                    background: #fff;
+                }
+            }
+        }
+
+        .timespan-selector {
+            button {
+                border: none;
+                font-size: 12px;
+                font-weight: normal;
+                padding: 5px 0;
+                width: 105px;
+                text-align: left;
+                padding-left: 18px;
+                position: absolute;
+                background-color: var(--water-blue);
+                right: 20px;
+
+                .icon {
+                    position: absolute;
+                    top: 5px;
+                    right: 12px;
+                    font-size: 14px;
+                }
+            }
+        }
+
+        .chart-wrapper {
+            margin-top: 50px;
+        }
+    }
+
+    .tracker-container {
+        padding: 0 40px;
+
+        .track-weight {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--water-blue);
+            font-family: 'Poppins' sans-serif;
+            color: var(--black);
+            font-weight: 500;
+            border-radius: 50px;
+            font-size: 16px;
+            justify-self: center;
+            margin-bottom: 40px;
+        }
+    }
+
+    .data-container {
+        background-color: #fff;
+        padding: 10px;
+        border: none;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        margin-top: -30px;
+
+        .progress-record {
+            background: #F2F2F2;
+            border-radius: 10px;
+            margin: 10px;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .photo {
+                background: #1D3858;
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+                background-size: cover;
+            }
+
+            .date {
+                font-size: 12px;
+                font-weight: 500;
+                text-align: left;
+            }
+
+            .value {
+                font-size: 12px;
+                font-weight: 500;
+                background-color: #1D3858;
+                color: #fff;
+                padding: 5px 8px;
+                border-radius: 10px;
+            }
+        }
+    }
+}
+
+.bmi-image {
+    height: 100px; 
+
+    &.active {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
